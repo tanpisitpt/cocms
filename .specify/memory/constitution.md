@@ -1,17 +1,21 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 1.0.0 → 1.0.1 (PATCH)
-Reason: Runtime updated from Node.js to Bun; command syntax updated from `bun x nx` to `bunx nx`
+Version change: 1.0.1 → 1.0.2 (PATCH)
+Reason: PostgreSQL version updated from 16 to 18
 
 Modified sections:
-  - Technology Stack > Languages & Runtimes: Node.js → Bun as runtime
-  - All `bun x nx` command references → `bunx nx` (8 occurrences)
+  - Technology Stack > Backend: PostgreSQL 16 → PostgreSQL 18
 
 Templates reviewed:
-  - .specify/templates/plan-template.md ✅ updated — `bun x nx generate` → `bunx nx generate`
-  - .specify/templates/spec-template.md ✅ aligned — no changes needed
-  - .specify/templates/tasks-template.md ✅ aligned — no nx command references
+  - .specify/templates/plan-template.md ✅ updated — PostgreSQL 16 → PostgreSQL 18
+  - .specify/templates/spec-template.md ✅ aligned — no postgres version references
+  - .specify/templates/tasks-template.md ✅ aligned — no postgres version references
+
+Active feature artifacts updated:
+  - specs/001-cms-admin-dashboard/plan.md ✅ updated
+  - specs/001-cms-admin-dashboard/quickstart.md ✅ updated (docker image tag)
+  - specs/001-cms-admin-dashboard/tasks.md ✅ updated
 
 Deferred TODOs: none
 -->
@@ -129,7 +133,7 @@ Rules:
 ### Backend (`user-api`, `admin-api`)
 
 - Framework: NestJS via `@nx/nest`.
-- ORM: TypeORM with PostgreSQL 16.
+- ORM: TypeORM with PostgreSQL 18.
 - Caching: Redis 7+ (HTTP response caching only).
 - Auth: `@nestjs/passport` — Local + JWT strategies.
 - Config: `@nestjs/config` with environment schema validation.
@@ -166,4 +170,4 @@ Rules:
   - MINOR: New principle or section added.
   - PATCH: Clarification, wording, or non-semantic refinement.
 
-**Version**: 1.0.1 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-04-25
+**Version**: 1.0.2 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-04-26

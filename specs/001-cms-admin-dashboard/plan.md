@@ -18,7 +18,7 @@ uploads use multer (local filesystem, Phase 1). Scheduled post publishing uses a
 **Language/Version**: TypeScript 5.x (strict mode) — frontend and backend
 **Primary Dependencies**: NestJS, TypeORM, @nx/nest, @nx/react, Shadcn UI, React Query,
   Tiptap, Passport (Local + JWT), nestjs-pino, multer, @nestjs/schedule, slugify, bcryptjs
-**Storage**: PostgreSQL 16 (TypeORM migrations) + Redis 7+ (HTTP cache) +
+**Storage**: PostgreSQL 18 (TypeORM migrations) + Redis 7+ (HTTP cache) +
   local filesystem `uploads/` (media files, Phase 1)
 **Testing**: Vitest + RTL (admin-app), Jest (admin-api), Playwright (E2E)
 **Target Platform**: Docker + docker-compose; CI via GitHub Actions

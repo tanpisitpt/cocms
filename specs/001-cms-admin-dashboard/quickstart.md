@@ -52,7 +52,7 @@ Minimum `docker-compose.yml`:
 ```yaml
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: cocms_dev
       POSTGRES_USER: cocms

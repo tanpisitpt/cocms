@@ -19,7 +19,7 @@
 
 **Language/Version**: TypeScript 5.x (strict mode) — frontend and backend
 **Primary Dependencies**: See constitution Technology Stack section
-**Storage**: PostgreSQL 16 (TypeORM migrations only) + Redis 7+ (HTTP cache)
+**Storage**: PostgreSQL 18 (TypeORM migrations only) + Redis 7+ (HTTP cache)
 **Testing**: Vitest + RTL (frontend), Jest (NestJS), Playwright (E2E)
 **Target Platform**: Docker + docker-compose; CI via GitHub Actions
 **Project Type**: Nx monorepo — React frontend(s) + NestJS REST API(s)
