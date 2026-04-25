@@ -24,6 +24,18 @@
 
 <!-- SPECKIT START -->
 
+## 📋 Active Feature Plan
+
+**Current feature**: CMS Admin Dashboard — Content, Media & User Management
+**Plan**: `specs/001-cms-admin-dashboard/plan.md`
+**Spec**: `specs/001-cms-admin-dashboard/spec.md`
+**Branch**: `001-cms-admin-dashboard`
+
+For additional context about technologies to be used, project structure,
+shell commands, and other important information, read the current plan.
+
+---
+
 ## 🟢 Implementation Philosophy: "The Contract"
 
 ### 1. Conflict Resolution & Sync
