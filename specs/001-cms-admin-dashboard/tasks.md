@@ -24,13 +24,13 @@ FAIL before any implementation task in the same story begins.
 
 **Purpose**: Nx workspace, app generation, infrastructure, and dependency installation.
 
-- [ ] T001 Initialize Nx workspace with Bun as package manager — `bunx create-nx-workspace@latest cocms --preset=apps --pm=bun`
-- [ ] T002 Generate NestJS admin API — `bunx nx g @nx/nest:app admin-api --directory=apps/admin-api`
-- [ ] T003 Generate React admin app — `bunx nx g @nx/react:app admin-app --directory=apps/admin-app --routing=true --style=css`
-- [ ] T004 [P] Create Docker Compose file with PostgreSQL 18 and Redis 7 services — `docker-compose.yml`
-- [ ] T005 [P] Create environment files for admin-api — `apps/admin-api/.env` and `apps/admin-api/.env.test`
-- [ ] T006 [P] Add all backend dependencies to admin-api — `typeorm pg @nestjs/typeorm @nestjs/config @nestjs/jwt @nestjs/passport @nestjs/schedule passport passport-local passport-jwt nestjs-pino pino-http class-validator class-transformer bcryptjs slugify multer @types/multer @types/bcryptjs @types/passport-local @types/passport-jwt`
-- [ ] T007 [P] Add all frontend dependencies to admin-app — `react-router-dom @tanstack/react-query @tiptap/react @tiptap/starter-kit @tiptap/extension-link` and initialise Shadcn UI via `bunx shadcn-ui@latest init`
+- [x] T001 Initialize Nx workspace with Bun as package manager — `bunx create-nx-workspace@latest cocms --preset=apps --pm=bun`
+- [x] T002 Generate NestJS admin API — `bunx nx g @nx/nest:app admin-api --directory=apps/admin-api`
+- [x] T003 Generate React admin app — `bunx nx g @nx/react:app admin-app --directory=apps/admin-app --routing=true --style=css`
+- [x] T004 [P] Create Docker Compose file with PostgreSQL 18 and Redis 7 services — `docker-compose.yml`
+- [x] T005 [P] Create environment files for admin-api — `apps/admin-api/.env` and `apps/admin-api/.env.test`
+- [x] T006 [P] Add all backend dependencies to admin-api — `typeorm pg @nestjs/typeorm @nestjs/config @nestjs/jwt @nestjs/passport @nestjs/schedule passport passport-local passport-jwt nestjs-pino pino-http class-validator class-transformer bcryptjs slugify multer @types/multer @types/bcryptjs @types/passport-local @types/passport-jwt`
+- [x] T007 [P] Add all frontend dependencies to admin-app — `react-router-dom @tanstack/react-query @tiptap/react @tiptap/starter-kit @tiptap/extension-link` and initialise Shadcn UI via `bunx shadcn-ui@latest init`
 
 ---
 
