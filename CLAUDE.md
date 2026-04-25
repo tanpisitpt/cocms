@@ -23,6 +23,38 @@
 <!-- nx configuration end-->
 
 <!-- SPECKIT START -->
-For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+
+## 🟢 Implementation Philosophy: "The Contract"
+
+### 1. Conflict Resolution & Sync
+
+- **Standard over Spec:** If a `specification` or `plan` path contradicts Nx workspace structure, **STOP and ask.**
+- **Zero Debt:** Always sync the code with the spec. If the spec is wrong, we update the spec first. If the Nx structure is standard, we follow Nx.
+
+### 2. Scaffold-First Workflow (No "Thin Air" Files)
+
+- **CLI over Manual:** NEVER create Nest.js or React components/apps/libs by manually creating files.
+- **The Rule:** You must use `bunx nx g ...` for everything.
+- **Predictable Config:** After generating, you must verify `tsconfig.json` paths and `project.json` targets match the intended architecture before adding logic.
+
+### 3. Nest.js Architectural Boundaries
+
+- **Controller:** Strictly for routing, request validation, and status codes. No business logic.
+- **Service:** Business logic only.
+- **Evolutionary Architecture:** Keep code in the App folder by default. Do not move to `libs/` unless the logic is required by more than one project (DRY principle).
+
+### 4. The "Bun" Constraint
+
+- **Execution:** All commands must be prefixed with `bun`.
+- **Packages:** Use `bun install` or `bun add`. Never use `npm` or `yarn`.
+
+### 5. TDD Mandatory Loop
+
+**You are forbidden from writing implementation code until a failing test exists.**
+
+1. **Red:** Create the `*.spec.ts` using the Nx generator or manually. Write a failing test case based on the task requirements.
+2. **Green:** Write the minimum code required to pass that specific test.
+3. **Refactor:** Clean up the implementation while keeping the test green.
+
+- _Verify:_ Run `bunx nx test <project>` after every task.
 <!-- SPECKIT END -->

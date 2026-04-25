@@ -1,50 +1,169 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+==================
+Version change: 1.0.0 → 1.0.1 (PATCH)
+Reason: Runtime updated from Node.js to Bun; command syntax updated from `bun x nx` to `bunx nx`
+
+Modified sections:
+  - Technology Stack > Languages & Runtimes: Node.js → Bun as runtime
+  - All `bun x nx` command references → `bunx nx` (8 occurrences)
+
+Templates reviewed:
+  - .specify/templates/plan-template.md ✅ updated — `bun x nx generate` → `bunx nx generate`
+  - .specify/templates/spec-template.md ✅ aligned — no changes needed
+  - .specify/templates/tasks-template.md ✅ aligned — no nx command references
+
+Deferred TODOs: none
+-->
+
+# CoCMS Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Test-First Development (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+You are FORBIDDEN from writing implementation code until a failing test exists.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- **Red**: Write a failing test case based on the task requirements.
+- **Green**: Write the minimum code required to pass that specific test.
+- **Refactor**: Clean up the implementation while keeping the test green.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rules:
+- All NestJS services MUST have unit tests before implementation.
+- All API endpoints MUST have integration tests before implementation.
+- All React components with business logic MUST have unit tests before implementation.
+- Critical user flows MUST have Playwright E2E tests.
+- Test coverage MUST be ≥80% per project, enforced on CI.
+- Run `bunx nx test <project>` after every implementation task.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**Tooling**: Vitest + React Testing Library (frontend), Jest (NestJS backend),
+Playwright via `@nx/playwright` (E2E).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### II. Scaffold-First Architecture (NO "THIN AIR" FILES)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+You MUST NEVER create NestJS modules, controllers, services, apps, libraries,
+or React components/apps by manually creating files from scratch.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- ALWAYS use `bunx nx generate ...` for everything.
+- After generating, MUST verify `tsconfig.json` paths and `project.json` targets
+  match the intended architecture before adding any logic.
+- Generator output is the ground truth for project file structure.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### III. Nx Monorepo Structure
+
+The monorepo contains exactly four application projects:
+
+| Project         | Plugin      | Role                              |
+|-----------------|-------------|-----------------------------------|
+| `apps/user-app` | `@nx/react` | Public-facing user frontend       |
+| `apps/admin-app`| `@nx/react` | Internal admin dashboard frontend |
+| `apps/user-api` | `@nx/nest`  | User-facing NestJS REST API       |
+| `apps/admin-api`| `@nx/nest`  | Admin NestJS REST API             |
+
+Rules:
+- Code MUST stay in the app project by default.
+- Code MUST only move to `libs/` when it is required by ≥2 projects (DRY principle).
+- No premature library extraction.
+- All build, test, and lint tasks MUST run via `bunx nx run <project>:<target>`
+  or `bunx nx affected`.
+
+### IV. NestJS Architectural Boundaries
+
+- **Controller**: Strictly for routing, DTO validation, and HTTP status codes.
+  No business logic whatsoever.
+- **Service**: Business logic only. No direct HTTP primitives.
+- **Organization**: Feature modules per domain (e.g., `UsersModule`, `AuthModule`).
+- **DTOs**: All input and output shapes MUST be defined as classes with
+  `class-validator` decorators.
+- **Global pipe**: `ValidationPipe` MUST be applied globally with
+  `whitelist: true`, `forbidNonWhitelisted: true`, and `transform: true`.
+
+### V. Database & Persistence Integrity
+
+- TypeORM `synchronize` MUST be `false` in ALL environments — dev, test, and production.
+- All schema changes MUST go through TypeORM migrations. No exceptions.
+- All migrations MUST be committed to version control before merging.
+- PostgreSQL naming convention: **snake_case column names**, **plural table names**
+  (e.g., table `users`, column `created_at`).
+- No raw SQL outside of migration files.
+- Redis is used exclusively for HTTP response caching. No session storage,
+  no job queues until this constitution is amended.
+
+### VI. Security & Configuration
+
+- **Authentication**: JWT access token (15 min) + refresh token (7 days) as HttpOnly cookie.
+- **Strategies**: Passport Local (email + password) and Passport JWT — both MUST be
+  implemented on `user-api` and `admin-api`.
+- **Middleware**: Helmet and CORS (restricted to known frontend origins) MUST be applied
+  on all NestJS apps by default.
+- **Configuration**: Use `@nestjs/config` with schema validation (Joi or Zod).
+  - `.env` files are permitted in `development` and `test` (unit, integration, e2e) environments.
+  - Production MUST use runtime-injected environment variables via CI/CD or Docker env.
+  - Secrets MUST NEVER be committed to version control.
+
+### VII. Observability
+
+- All NestJS apps MUST use `nestjs-pino` for structured JSON logging.
+- HTTP request lifecycle (method, path, status code, duration) MUST be logged
+  on every endpoint.
+- Log levels: `error`, `warn`, `info`, `debug`. Production default: `info`.
+
+## Technology Stack
+
+### Languages & Runtimes
+
+- TypeScript 5.x with **strict mode ON** across all apps and libs.
+- **Bun (latest)** as the runtime for all apps — frontend and backend. Never use Node.js directly.
+- Package manager: **Bun exclusively**. Never use npm or yarn.
+  All commands MUST use `bun` or `bunx` (e.g., `bun add`, `bunx nx generate`).
+
+### Frontend (`user-app`, `admin-app`)
+
+- Framework: React via `@nx/react`.
+- UI components: Shadcn UI.
+- Server state: TanStack Query (React Query).
+- Client state: React Context API — no external state library.
+- Testing: Vitest + React Testing Library.
+- E2E: Playwright via `@nx/playwright`.
+
+### Backend (`user-api`, `admin-api`)
+
+- Framework: NestJS via `@nx/nest`.
+- ORM: TypeORM with PostgreSQL 16.
+- Caching: Redis 7+ (HTTP response caching only).
+- Auth: `@nestjs/passport` — Local + JWT strategies.
+- Config: `@nestjs/config` with environment schema validation.
+- Logging: `nestjs-pino`.
+- API style: REST with URI versioning (`/v1/`, `/v2/`, …).
+
+### Infrastructure
+
+- Containerization: Docker + docker-compose for all services.
+- CI/CD: GitHub Actions with `bunx nx affected` for scoped task execution.
+
+## Development Workflow
+
+- **Branching**: GitHub Flow — feature branches off `main`, merged via Pull Requests.
+- **Branch naming**: Sequential `###-feature-name` format (e.g., `001-user-auth`),
+  managed by Spec Kit's git extension.
+- **PR merge gates** — both MUST pass before merge:
+  1. All affected tests pass: `bunx nx affected --target=test`.
+  2. No TypeScript errors: `bunx nx affected --target=typecheck` or `tsc --noEmit`.
+- **Commit messages**: Conventional Commits format `type(scope): description`.
+- **No force push** to `main` under any circumstances.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes all other development practices and prior agreements.
+- Any violation of a MUST-level principle requires written justification in the
+  **Complexity Tracking** table in the feature's `plan.md`.
+- **Amendments**: Update this file, increment the semantic version, update
+  `LAST_AMENDED_DATE`, and propagate changes to affected templates.
+- All PRs MUST include a constitution compliance check, enforced via the
+  Constitution Check gate in `plan-template.md`.
+- **Versioning policy**:
+  - MAJOR: Principle removal, redefinition, or backward-incompatible governance change.
+  - MINOR: New principle or section added.
+  - PATCH: Clarification, wording, or non-semantic refinement.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.1 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-04-25

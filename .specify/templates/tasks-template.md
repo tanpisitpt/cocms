@@ -18,12 +18,13 @@ description: "Task list template for feature implementation"
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
-## Path Conventions
+## Path Conventions (Nx Monorepo)
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **React frontend**: `apps/user-app/src/` or `apps/admin-app/src/`
+- **NestJS backend**: `apps/user-api/src/` or `apps/admin-api/src/`
+- **Shared library** (only when needed by ≥2 projects): `libs/<lib-name>/src/`
+- **E2E tests**: `apps/user-app-e2e/src/` or `apps/admin-app-e2e/src/`
+- Adjust to the specific app(s) listed in `plan.md` Project Structure
 
 <!-- 
   ============================================================================

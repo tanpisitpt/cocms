@@ -17,21 +17,29 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript 5.x (strict mode) — frontend and backend
+**Primary Dependencies**: See constitution Technology Stack section
+**Storage**: PostgreSQL 16 (TypeORM migrations only) + Redis 7+ (HTTP cache)
+**Testing**: Vitest + RTL (frontend), Jest (NestJS), Playwright (E2E)
+**Target Platform**: Docker + docker-compose; CI via GitHub Actions
+**Project Type**: Nx monorepo — React frontend(s) + NestJS REST API(s)
+**Performance Goals**: [feature-specific — state if applicable or N/A]
+**Constraints**: ≥80% test coverage; TypeScript strict; no synchronize in TypeORM
+**Scale/Scope**: [feature-specific — state expected load/data volume or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Principle I — TDD**: Failing tests exist (or are planned in tasks.md) before any implementation task.
+- [ ] **Principle II — Scaffold-First**: All new files will be generated via `bunx nx generate`. No manual file creation.
+- [ ] **Principle III — Nx Structure**: New code goes into an existing `apps/` project. Moving to `libs/` only if shared by ≥2 projects.
+- [ ] **Principle IV — NestJS Boundaries**: Controllers handle only routing/DTOs; Services handle only business logic.
+- [ ] **Principle V — DB Integrity**: `synchronize: false`; all schema changes via TypeORM migrations committed to git.
+- [ ] **Principle VI — Security**: Auth uses JWT (access+refresh); Helmet+CORS applied; no secrets in version control.
+- [ ] **Principle VII — Observability**: `nestjs-pino` configured; request logging on all HTTP endpoints.
+
+Any MUST-level violation MUST be justified in the Complexity Tracking table below.
 
 ## Project Structure
 
@@ -47,52 +55,39 @@ specs/[###-feature]/
 └── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
 ```
 
-### Source Code (repository root)
+### Source Code (Nx monorepo)
 <!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  ACTION REQUIRED: List only the projects and paths affected by this feature.
+  Delete rows that do not apply. Expand with real file paths.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+# Nx workspace root
+apps/
+├── user-app/src/          # React — public-facing frontend
+│   ├── app/
+│   │   ├── components/    # Shared UI components for this app
+│   │   ├── pages/         # Route-level page components
+│   │   └── hooks/         # Custom React hooks
+│   └── ...
+├── admin-app/src/         # React — admin dashboard frontend
+│   └── ...                # (same structure as user-app)
+├── user-api/src/          # NestJS — user-facing REST API
+│   ├── [domain]/          # Feature module per domain
+│   │   ├── [domain].module.ts
+│   │   ├── [domain].controller.ts
+│   │   ├── [domain].service.ts
+│   │   └── dto/
+│   └── ...
+└── admin-api/src/         # NestJS — admin REST API
+    └── ...                # (same structure as user-api)
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+libs/                      # ONLY if logic is shared by ≥2 projects
+└── [lib-name]/src/
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: [List the specific apps/libs affected and the new
+directories or files this feature adds to each]
 
 ## Complexity Tracking
 
