@@ -48,6 +48,8 @@ uploads use multer (local filesystem, Phase 1). Scheduled post publishing uses a
   Passport Local + JWT; Helmet + CORS; `.env` for dev/test; no secrets committed.
 - [x] **Principle VII — Observability**: `nestjs-pino` in `AppModule`; HTTP request
   lifecycle logged on every endpoint via `pino-http`.
+- [x] **Principle VIII — Dependency Management**: All packages installed via `bun add`
+  at workspace root only. No `node_modules/` inside `apps/admin-api/` or `apps/admin-app/`.
 
 ## Project Structure
 

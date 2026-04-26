@@ -1,21 +1,23 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 1.0.1 → 1.0.2 (PATCH)
-Reason: PostgreSQL version updated from 16 to 18
+Version change: 1.0.2 → 1.1.0 (MINOR)
+Reason: Added Principle VIII — Dependency Management (Root-Only Installation)
+
+Added sections:
+  - Core Principles > VIII. Dependency Management (Root-Only Installation)
 
 Modified sections:
-  - Technology Stack > Backend: PostgreSQL 16 → PostgreSQL 18
+  - Technology Stack > Languages & Runtimes: added explicit root-only installation rule
 
-Templates reviewed:
-  - .specify/templates/plan-template.md ✅ updated — PostgreSQL 16 → PostgreSQL 18
-  - .specify/templates/spec-template.md ✅ aligned — no postgres version references
-  - .specify/templates/tasks-template.md ✅ aligned — no postgres version references
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ updated — added Principle VIII checkbox to Constitution Check
+  - .specify/templates/spec-template.md ✅ aligned — no dependency management references
+  - .specify/templates/tasks-template.md ✅ aligned — no dependency management references
 
 Active feature artifacts updated:
-  - specs/001-cms-admin-dashboard/plan.md ✅ updated
-  - specs/001-cms-admin-dashboard/quickstart.md ✅ updated (docker image tag)
-  - specs/001-cms-admin-dashboard/tasks.md ✅ updated
+  - CLAUDE.md ✅ updated — "The 'Bun' Constraint" section amended with root-only rule
+  - specs/001-cms-admin-dashboard/plan.md ✅ updated — added Principle VIII checkbox
 
 Deferred TODOs: none
 -->
@@ -112,6 +114,28 @@ Rules:
   on every endpoint.
 - Log levels: `error`, `warn`, `info`, `debug`. Production default: `info`.
 
+### VIII. Dependency Management (Root-Only Installation)
+
+All package installations MUST be performed from the **workspace root** only.
+
+Rules:
+- `bun add <package>` MUST always be run from the monorepo root directory.
+  NEVER run `bun add` from inside `apps/[project]/` or `libs/[lib]/`.
+- `node_modules/` MUST only exist at the workspace root. Individual project
+  directories MUST NOT have their own `node_modules/` folder.
+- Individual `apps/[project]/package.json` files are permitted for Nx project
+  metadata and dist-specific scripts only. They MUST NOT be the target of
+  `bun add` operations.
+- If a dependency is needed only by one project, it is still installed at the
+  root. Workspace hoisting via Bun handles resolution automatically.
+- To verify no rogue installs exist: `node_modules/` subdirectories inside
+  `apps/` or `libs/` MUST be treated as a constitution violation and removed.
+
+**Rationale**: Bun workspaces hoist all dependencies to the root `node_modules/`,
+ensuring a single lock file (`bun.lock`), deterministic resolution, and no version
+conflicts across projects. Per-project installs fragment the dependency graph and
+undermine these guarantees.
+
 ## Technology Stack
 
 ### Languages & Runtimes
@@ -119,7 +143,9 @@ Rules:
 - TypeScript 5.x with **strict mode ON** across all apps and libs.
 - **Bun (latest)** as the runtime for all apps — frontend and backend. Never use Node.js directly.
 - Package manager: **Bun exclusively**. Never use npm or yarn.
-  All commands MUST use `bun` or `bunx` (e.g., `bun add`, `bunx nx generate`).
+  All commands MUST use `bun` or `bunx` (e.g., `bunx nx generate`).
+- **Dependency installation**: ALWAYS run `bun add <package>` from the workspace
+  root. Never from inside a project subdirectory. See Principle VIII.
 
 ### Frontend (`user-app`, `admin-app`)
 
@@ -170,4 +196,4 @@ Rules:
   - MINOR: New principle or section added.
   - PATCH: Clarification, wording, or non-semantic refinement.
 
-**Version**: 1.0.2 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-04-26
+**Version**: 1.1.0 | **Ratified**: 2026-04-25 | **Last Amended**: 2026-04-26

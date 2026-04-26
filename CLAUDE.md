@@ -59,6 +59,7 @@ shell commands, and other important information, read the current plan.
 
 - **Execution:** All commands must be prefixed with `bun`.
 - **Packages:** Use `bun install` or `bun add`. Never use `npm` or `yarn`.
+- **Root-Only Installs (Constitution Principle VIII):** ALWAYS run `bun add <package>` from the **workspace root**. NEVER `cd apps/[project]` then `bun add`. No `node_modules/` should exist inside `apps/` or `libs/`.
 
 ### 5. TDD Mandatory Loop
 
@@ -70,3 +71,18 @@ shell commands, and other important information, read the current plan.
 
 - _Verify:_ Run `bunx nx test <project>` after every task.
 <!-- SPECKIT END -->
+
+<!-- additional -->
+
+**Checking Project detail** :
+
+**Don't** : Don't use pipe command like
+
+```
+bunx nx show project [project name] | bun -e "const d=await Bun.stdin.text(); const p=JSON.parse(d);
+      console.log('projectType:', p.projectType); console.log('ta…)....
+```
+
+**Do** : use `bunx nx show project [project name] --json` and read that json file instead, no need to use bun script to parse it!
+
+<!-- additional END -->

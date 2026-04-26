@@ -38,6 +38,7 @@
 - [ ] **Principle V — DB Integrity**: `synchronize: false`; all schema changes via TypeORM migrations committed to git.
 - [ ] **Principle VI — Security**: Auth uses JWT (access+refresh); Helmet+CORS applied; no secrets in version control.
 - [ ] **Principle VII — Observability**: `nestjs-pino` configured; request logging on all HTTP endpoints.
+- [ ] **Principle VIII — Dependency Management**: All `bun add` commands run from workspace root only. No `node_modules/` inside `apps/` or `libs/`.
 
 Any MUST-level violation MUST be justified in the Complexity Tracking table below.
 

@@ -1,0 +1,6 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "@org/admin-app",
+  "projectType": "application",
+  "sourceRoot": "apps/admin-app/src"
+}
