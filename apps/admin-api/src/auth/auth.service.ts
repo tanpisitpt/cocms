@@ -40,8 +40,8 @@ export class AuthService {
       role: user.role,
     };
     const accessToken = await this.jwtService.signAsync(payload);
-    await this.issueRefreshToken(user.id);
-    return { access_token: accessToken, expires_in: 900 };
+    const refreshToken = await this.issueRefreshToken(user.id);
+    return { access_token: accessToken, expires_in: 900, refreshToken } as AuthResponseDto & { refreshToken: string };
   }
 
   async refresh(rawToken: string): Promise<AuthResponseDto> {
