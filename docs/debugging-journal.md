@@ -1,0 +1,197 @@
+# Debugging Journal
+
+A running log of non-obvious bugs encountered during development — root cause, how it was found, and how it was fixed. Intended as a reference for recurring patterns and onboarding.
+
+---
+
+## 2026-04-27 — Phase 2 & 3 (Auth + Post Management)
+
+---
+
+### BUG-001 — Nx task not found: `@org/admin-api:migration`
+
+**Symptom**
+```
+NX Cannot find configuration for task @org/admin-api:migration
+```
+
+**Root Cause**
+Nx parses task references as `project:target:configuration`, splitting on every colon.
+A target named `migration:run` was interpreted as target=`migration`, config=`run` — the
+actual target `migration:run` was never found.
+
+**Fix**
+Renamed all migration targets in `apps/admin-api/project.json` to use hyphens:
+`migration:generate` → `migration-generate`, `migration:run` → `migration-run`,
+`migration:revert` → `migration-revert`.
+
+**Lesson**
+Never use colons in Nx target names. Hyphens are the safe separator.
+
+---
+
+### BUG-002 — `mockResolvedValueOnce` queue bleeding between tests
+
+**Symptom**
+Tests that were supposed to throw (`UnprocessableEntityException`, `ForbiddenException`)
+were resolving successfully instead. Only reproducible when run as a full suite, not in
+isolation.
+
+**Root Cause**
+`jest.clearAllMocks()` in `beforeEach` clears call counts and return values set with
+`mockReturnValue`, but it does **not** flush queues built with `mockResolvedValueOnce`.
+A `mockResolvedValueOnce(null)` queued by an earlier test was still in the queue when
+the next test ran, causing the service to see a `null` from `findOne` and skip its error
+branch.
+
+**Fix**
+Changed `jest.clearAllMocks()` to `jest.resetAllMocks()` in `beforeEach`.
+`resetAllMocks` flushes the `once` queues in addition to clearing call counts.
+Also fixed the slug-collision test to use distinct slugs (`'original-slug'` vs
+`'taken-slug'`) so the collision check was actually exercised.
+
+**Lesson**
+Use `jest.resetAllMocks()` in `beforeEach` when tests use `mockResolvedValueOnce`.
+`clearAllMocks` is not enough and produces order-dependent flakiness.
+
+---
+
+### BUG-003 — 403 Forbidden on POST /v1/posts for SUPER_ADMIN
+
+**Symptom**
+Creating a post as a seeded `super_admin` user returned `403 Forbidden resource`.
+
+**Root Cause**
+`RolesGuard` was implemented as an exact allowlist: `requiredRoles.some(r => user.role === r)`.
+The `@Roles(ADMIN, EDITOR, AUTHOR)` decorator on the create endpoint did not include
+`SUPER_ADMIN`, so the guard rejected it.
+
+**Fix (initial — quick)**
+Added `if (user?.role === UserRole.SUPER_ADMIN) return true` as a special case.
+
+**Fix (proper)**
+Replaced the allowlist with a numeric role hierarchy:
+```ts
+const ROLE_HIERARCHY = { SUPER_ADMIN: 4, ADMIN: 3, EDITOR: 2, AUTHOR: 1 };
+```
+`@Roles(UserRole.AUTHOR)` now means "minimum level AUTHOR or above". Any higher role
+satisfies it automatically. Removed the special-case check entirely.
+
+**Lesson**
+Model RBAC as a hierarchy with numeric levels, not as exhaustive allowlists. Allowlists
+require every decorator to be updated whenever a new role is added.
+
+---
+
+### BUG-004 — 401 on status-filtered requests after token expiry (cookie path mismatch)
+
+**Symptom**
+Filtering posts by status triggered a 401. The network tab showed
+`POST /v1/auth/refresh` returning `401 Refresh Token Missing`.
+
+**Root Cause**
+The `Set-Cookie` path was `COOKIE_PATH = '/auth'`. Browsers only attach a cookie to a
+request when the request path **starts with** the cookie's path attribute.
+The versioned refresh endpoint is `/v1/auth/refresh`, which does not start with `/auth`,
+so the browser never sent the cookie.
+
+**Fix**
+Changed `COOKIE_PATH` from `'/auth'` to `'/v1/auth'` in `apps/admin-api/src/auth/auth.controller.ts`.
+
+**Lesson**
+When using URI versioning (`/v1/...`), all cookie paths must include the version prefix.
+Test cookie delivery explicitly — it fails silently and looks like a server-side auth bug.
+
+---
+
+### BUG-005 — Dashboard frozen after token expiry (interceptor deadlock)
+
+**Symptom**
+After the access token expired, all API requests hung indefinitely. The page never
+redirected to `/login`. No errors appeared in the console.
+
+**Root Cause**
+The Axios response interceptor intercepted the 401 from `POST /v1/auth/refresh` itself.
+At that moment `isRefreshing = true`, so the interceptor pushed the refresh request into
+`pendingQueue` and returned a never-settling Promise. The outer `await httpClient.post('/v1/auth/refresh')`
+hung forever — the `catch` block never ran, `window.location.href = '/login'` never
+executed, and `isRefreshing` was never reset to `false`. Every subsequent 401 joined the
+queue and waited forever.
+
+**Fix**
+Added an early bail-out at the top of the response error handler in
+`apps/admin-app/src/app/api/http-client.ts`:
+```ts
+if (original.url?.includes('/auth/refresh')) {
+  localStorage.removeItem('access_token');
+  window.location.href = '/login';
+  return Promise.reject(error);
+}
+```
+The refresh endpoint is excluded from retry logic entirely.
+
+**Lesson**
+A token-refresh interceptor must explicitly exclude the refresh endpoint from its own
+retry logic, or it will deadlock when the refresh itself fails.
+
+---
+
+### BUG-006 — Logout returns 401 with expired access token
+
+**Symptom**
+Clicking logout when the access token was expired returned 401. The user could not log
+out and was permanently stuck.
+
+**Root Cause**
+`DELETE /v1/auth/logout` was behind `@UseGuards(JwtAuthGuard)`. With an expired token,
+the guard rejected the request before the handler could revoke the refresh cookie.
+Combined with BUG-005 (interceptor deadlock), the retry loop hung and logout never
+completed.
+
+**Fix**
+Removed `@UseGuards(JwtAuthGuard)` from the logout endpoint. Logout only needs the
+`refresh_token` cookie to revoke the DB record — a valid access token is irrelevant.
+If no cookie is present, the handler returns 204 silently.
+
+**Lesson**
+Logout must always succeed regardless of access token state. Protecting it with
+`JwtAuthGuard` creates an unrecoverable state when tokens expire.
+
+---
+
+### BUG-007 — `refresh_token` cookie never set in browser
+
+**Symptom**
+After a successful login, no `refresh_token` cookie appeared in DevTools. All subsequent
+token refresh attempts failed with `401 Refresh Token Missing` even with the correct
+cookie path.
+
+**Root Cause**
+`AuthService.login()` called `await this.issueRefreshToken(user.id)` but discarded the
+return value. The raw token was saved to the DB but never included in the response
+object. In the controller, `if (refreshToken)` was always falsy, so `res.cookie(...)` was
+never called.
+
+```ts
+// broken
+await this.issueRefreshToken(user.id);
+return { access_token: accessToken, expires_in: 900 };
+
+// fixed
+const refreshToken = await this.issueRefreshToken(user.id);
+return { access_token: accessToken, expires_in: 900, refreshToken };
+```
+
+The unit spec for `login()` did not assert on `refreshToken` in the response, so the
+bug was not caught by tests.
+
+**Fix**
+Captured the return value of `issueRefreshToken` and included it in the return object.
+Added the missing assertion to `auth.service.spec.ts`.
+
+**Lesson**
+When a method's return value is the sole source of a side-effecting value (issuing a
+token), always capture and propagate it. Tests must assert on the full return shape, not
+just the fields they care about most.
+
+---
