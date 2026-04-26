@@ -1,0 +1,89 @@
+import { lazy, Suspense } from 'react';
+import { createBrowserRouter } from 'react-router-dom';
+import { AdminLayout } from './components/layout/admin-layout';
+import { ProtectedRoute } from './components/protected-route/protected-route';
+import { LoginPage } from './pages/login/login.page';
+
+const PostsListPage = lazy(() => import('./pages/posts/index').then((m) => ({ default: m.Page })));
+const PagesListPage = lazy(() => import('./pages/pages/index').then((m) => ({ default: m.Page })));
+const CategoriesPage = lazy(() => import('./pages/categories/index').then((m) => ({ default: m.Page })));
+const TagsPage = lazy(() => import('./pages/tags/index').then((m) => ({ default: m.Page })));
+const MediaPage = lazy(() => import('./pages/media/index').then((m) => ({ default: m.Page })));
+const UsersPage = lazy(() => import('./pages/users/index').then((m) => ({ default: m.Page })));
+
+function Loading() {
+  return <div className="flex h-full items-center justify-center text-muted-foreground">Loading…</div>;
+}
+
+export const router: ReturnType<typeof createBrowserRouter> = createBrowserRouter([
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
+    path: '/',
+    element: (
+      <ProtectedRoute>
+        <AdminLayout />
+      </ProtectedRoute>
+    ),
+    children: [
+      {
+        index: true,
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PostsListPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'posts',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PostsListPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'pages',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PagesListPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'categories',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <CategoriesPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'tags',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <TagsPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'media',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <MediaPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'users',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <UsersPage />
+          </Suspense>
+        ),
+      },
+    ],
+  },
+]);

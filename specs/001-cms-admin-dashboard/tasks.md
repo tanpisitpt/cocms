@@ -42,50 +42,50 @@ FAIL before any implementation task in the same story begins.
 
 ### NestJS Core Setup
 
-- [ ] T008 Configure global ValidationPipe, Helmet, CORS, and @nestjs/config in — `apps/admin-api/src/app.module.ts`
-- [ ] T009 [P] Create Joi env validation schema for all required environment variables — `apps/admin-api/src/config/env.validation.ts`
-- [ ] T010 [P] Configure TypeORM module (synchronize: false, autoLoadEntities: true) in — `apps/admin-api/src/app.module.ts`
-- [ ] T011 [P] Configure nestjs-pino logger with HTTP request lifecycle logging in — `apps/admin-api/src/app.module.ts`
-- [ ] T012 [P] Configure Redis cache module (@nestjs/cache-manager) in — `apps/admin-api/src/app.module.ts`
-- [ ] T013 [P] Create abstract BaseEntity with id (uuid), created_at, updated_at — `apps/admin-api/src/common/entities/base.entity.ts`
-- [ ] T014 [P] Create CurrentUser decorator for extracting JWT payload from request — `apps/admin-api/src/common/decorators/current-user.decorator.ts`
-- [ ] T015 [P] Create global HttpExceptionFilter for consistent error response shape — `apps/admin-api/src/common/filters/http-exception.filter.ts`
+- [x] T008 Configure global ValidationPipe, Helmet, CORS, and @nestjs/config in — `apps/admin-api/src/app.module.ts`
+- [x] T009 [P] Create Joi env validation schema for all required environment variables — `apps/admin-api/src/config/env.validation.ts`
+- [x] T010 [P] Configure TypeORM module (synchronize: false, autoLoadEntities: true) in — `apps/admin-api/src/app.module.ts`
+- [x] T011 [P] Configure nestjs-pino logger with HTTP request lifecycle logging in — `apps/admin-api/src/app.module.ts`
+- [x] T012 [P] Configure Redis cache module (@nestjs/cache-manager) in — `apps/admin-api/src/app.module.ts`
+- [x] T013 [P] Create abstract BaseEntity with id (uuid), created_at, updated_at — `apps/admin-api/src/common/entities/base.entity.ts`
+- [x] T014 [P] Create CurrentUser decorator for extracting JWT payload from request — `apps/admin-api/src/common/decorators/current-user.decorator.ts`
+- [x] T015 [P] Create global HttpExceptionFilter for consistent error response shape — `apps/admin-api/src/common/filters/http-exception.filter.ts`
 
 ### Auth Module — Tests First (RED)
 
-- [ ] T016 [P] Write failing unit tests for AuthService (validateUser, login, refresh, logout) — `apps/admin-api/src/auth/auth.service.spec.ts`
-- [ ] T017 [P] Write failing integration tests for POST /v1/auth/login, /refresh, DELETE /v1/auth/logout, GET /v1/auth/me — `apps/admin-api/src/auth/auth.controller.spec.ts`
+- [x] T016 [P] Write failing unit tests for AuthService (validateUser, login, refresh, logout) — `apps/admin-api/src/auth/auth.service.spec.ts`
+- [x] T017 [P] Write failing integration tests for POST /v1/auth/login, /refresh, DELETE /v1/auth/logout, GET /v1/auth/me — `apps/admin-api/src/auth/auth.controller.spec.ts`
 
 ### Auth Module — Entities and Migrations
 
-- [ ] T018 [P] Create User entity with role enum (super_admin/admin/editor/author) and status enum — `apps/admin-api/src/users/entities/user.entity.ts`
-- [ ] T019 [P] Create RefreshToken entity — `apps/admin-api/src/auth/entities/refresh-token.entity.ts`
-- [ ] T020 Generate initial TypeORM migration for users and refresh_tokens tables — `apps/admin-api/src/migrations/<timestamp>-InitialSchema.ts`
-- [ ] T021 Run migration and verify users + refresh_tokens tables exist — `bunx nx run admin-api:migration:run`
-- [ ] T022 Create database seeder that inserts initial Super Admin user — `apps/admin-api/src/database/seeds/super-admin.seed.ts`
+- [x] T018 [P] Create User entity with role enum (super_admin/admin/editor/author) and status enum — `apps/admin-api/src/users/entities/user.entity.ts`
+- [x] T019 [P] Create RefreshToken entity — `apps/admin-api/src/auth/entities/refresh-token.entity.ts`
+- [x] T020 Generate initial TypeORM migration for users and refresh_tokens tables — `apps/admin-api/src/migrations/<timestamp>-InitialSchema.ts`
+- [x] T021 Run migration and verify users + refresh_tokens tables exist — `bunx nx run admin-api:migration:run`
+- [x] T022 Create database seeder that inserts initial Super Admin user — `apps/admin-api/src/database/seeds/super-admin.seed.ts`
 
 ### Auth Module — Implementation (GREEN)
 
-- [ ] T023 Generate AuthModule scaffold — `bunx nx g @nx/nest:module auth --project=admin-api --directory=src/auth`
-- [ ] T024 Implement LocalStrategy (validates email + password via bcrypt) — `apps/admin-api/src/auth/strategies/local.strategy.ts`
-- [ ] T025 Implement JwtStrategy (validates Bearer token, returns user payload) — `apps/admin-api/src/auth/strategies/jwt.strategy.ts`
-- [ ] T026 [P] Create JwtAuthGuard extending AuthGuard('jwt') — `apps/admin-api/src/auth/guards/jwt-auth.guard.ts`
-- [ ] T027 [P] Create @Roles() decorator and RolesGuard implementing CanActivate — `apps/admin-api/src/auth/guards/roles.guard.ts` and `apps/admin-api/src/auth/decorators/roles.decorator.ts`
-- [ ] T028 Implement AuthService (validateUser, login with refresh token rotation, refresh, logout with token revocation) — `apps/admin-api/src/auth/auth.service.ts`
-- [ ] T029 Implement AuthController with POST /v1/auth/login, POST /v1/auth/refresh, DELETE /v1/auth/logout, GET /v1/auth/me — `apps/admin-api/src/auth/auth.controller.ts`
-- [ ] T030 Create LoginDto and AuthResponseDto with class-validator decorators — `apps/admin-api/src/auth/dto/`
+- [x] T023 Generate AuthModule scaffold — `bunx nx g @nx/nest:module auth --project=admin-api --directory=src/auth`
+- [x] T024 Implement LocalStrategy (validates email + password via bcrypt) — `apps/admin-api/src/auth/strategies/local.strategy.ts`
+- [x] T025 Implement JwtStrategy (validates Bearer token, returns user payload) — `apps/admin-api/src/auth/strategies/jwt.strategy.ts`
+- [x] T026 [P] Create JwtAuthGuard extending AuthGuard('jwt') — `apps/admin-api/src/auth/guards/jwt-auth.guard.ts`
+- [x] T027 [P] Create @Roles() decorator and RolesGuard implementing CanActivate — `apps/admin-api/src/auth/guards/roles.guard.ts` and `apps/admin-api/src/auth/decorators/roles.decorator.ts`
+- [x] T028 Implement AuthService (validateUser, login with refresh token rotation, refresh, logout with token revocation) — `apps/admin-api/src/auth/auth.service.ts`
+- [x] T029 Implement AuthController with POST /v1/auth/login, POST /v1/auth/refresh, DELETE /v1/auth/logout, GET /v1/auth/me — `apps/admin-api/src/auth/auth.controller.ts`
+- [x] T030 Create LoginDto and AuthResponseDto with class-validator decorators — `apps/admin-api/src/auth/dto/`
 
 ### React Admin App Core Setup
 
-- [ ] T031 [P] Configure React Router v6 with all route definitions and lazy-loaded pages — `apps/admin-app/src/app/router.tsx`
-- [ ] T032 [P] Create AuthContext storing access token + current user, with login/logout actions — `apps/admin-app/src/app/contexts/auth.context.tsx`
-- [ ] T033 [P] Create ProtectedRoute component that redirects unauthenticated users to /login — `apps/admin-app/src/app/components/protected-route/protected-route.tsx`
-- [ ] T034 [P] Configure TanStack Query client with default staleTime and error handling — `apps/admin-app/src/app/app.tsx`
-- [ ] T035 [P] Create axios instance with JWT interceptor (adds Authorization header, handles 401 refresh) — `apps/admin-app/src/app/api/http-client.ts`
-- [ ] T036 [P] Write failing tests for LoginPage (renders form, submits, shows error) — `apps/admin-app/src/app/pages/login/login.page.spec.tsx`
-- [ ] T037 Implement Login page with email/password form and React Query mutation — `apps/admin-app/src/app/pages/login/login.page.tsx`
-- [ ] T038 Create auth API client (login, refresh, logout, me) — `apps/admin-app/src/app/api/auth.api.ts`
-- [ ] T039 Implement admin layout shell with sidebar navigation (Posts, Pages, Categories, Tags, Media, Users) using Shadcn UI — `apps/admin-app/src/app/components/layout/admin-layout.tsx`
+- [x] T031 [P] Configure React Router v6 with all route definitions and lazy-loaded pages — `apps/admin-app/src/app/router.tsx`
+- [x] T032 [P] Create AuthContext storing access token + current user, with login/logout actions — `apps/admin-app/src/app/contexts/auth.context.tsx`
+- [x] T033 [P] Create ProtectedRoute component that redirects unauthenticated users to /login — `apps/admin-app/src/app/components/protected-route/protected-route.tsx`
+- [x] T034 [P] Configure TanStack Query client with default staleTime and error handling — `apps/admin-app/src/app/app.tsx`
+- [x] T035 [P] Create axios instance with JWT interceptor (adds Authorization header, handles 401 refresh) — `apps/admin-app/src/app/api/http-client.ts`
+- [x] T036 [P] Write failing tests for LoginPage (renders form, submits, shows error) — `apps/admin-app/src/app/pages/login/login.page.spec.tsx`
+- [x] T037 Implement Login page with email/password form and React Query mutation — `apps/admin-app/src/app/pages/login/login.page.tsx`
+- [x] T038 Create auth API client (login, refresh, logout, me) — `apps/admin-app/src/app/api/auth.api.ts`
+- [x] T039 Implement admin layout shell with sidebar navigation (Posts, Pages, Categories, Tags, Media, Users) using Shadcn UI — `apps/admin-app/src/app/components/layout/admin-layout.tsx`
 
 **Checkpoint**: Foundation complete — login works, JWT auth flows end-to-end, layout shell renders.
 

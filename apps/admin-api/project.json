@@ -40,6 +40,50 @@
         "passWithNoTests": true
       }
     },
+    "migration:generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bunx typeorm-ts-node-commonjs migration:generate {args.name} -d src/config/data-source.ts",
+        "cwd": "apps/admin-api",
+        "envFile": "apps/admin-api/.env",
+        "env": {
+          "TS_NODE_PROJECT": "tsconfig.migrations.json"
+        }
+      }
+    },
+    "migration:run": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bunx typeorm-ts-node-commonjs migration:run -d src/config/data-source.ts",
+        "cwd": "apps/admin-api",
+        "envFile": "apps/admin-api/.env",
+        "env": {
+          "TS_NODE_PROJECT": "tsconfig.migrations.json"
+        }
+      }
+    },
+    "migration:revert": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bunx typeorm-ts-node-commonjs migration:revert -d src/config/data-source.ts",
+        "cwd": "apps/admin-api",
+        "envFile": "apps/admin-api/.env",
+        "env": {
+          "TS_NODE_PROJECT": "tsconfig.migrations.json"
+        }
+      }
+    },
+    "seed": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "bunx ts-node --project tsconfig.migrations.json src/database/seeds/run-seeds.ts",
+        "cwd": "apps/admin-api",
+        "envFile": "apps/admin-api/.env",
+        "env": {
+          "TS_NODE_PROJECT": "tsconfig.migrations.json"
+        }
+      }
+    },
     "prune-lockfile": {
       "dependsOn": ["build"],
       "cache": true,
