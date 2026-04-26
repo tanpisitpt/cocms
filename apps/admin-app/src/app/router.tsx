@@ -5,6 +5,9 @@ import { ProtectedRoute } from './components/protected-route/protected-route';
 import { LoginPage } from './pages/login/login.page';
 
 const PostsListPage = lazy(() => import('./pages/posts/index').then((m) => ({ default: m.Page })));
+const PostEditorPage = lazy(() =>
+  import('./pages/posts/post-editor.page').then((m) => ({ default: m.PostEditorPage })),
+);
 const PagesListPage = lazy(() => import('./pages/pages/index').then((m) => ({ default: m.Page })));
 const CategoriesPage = lazy(() => import('./pages/categories/index').then((m) => ({ default: m.Page })));
 const TagsPage = lazy(() => import('./pages/tags/index').then((m) => ({ default: m.Page })));
@@ -41,6 +44,22 @@ export const router: ReturnType<typeof createBrowserRouter> = createBrowserRoute
         element: (
           <Suspense fallback={<Loading />}>
             <PostsListPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'posts/new',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PostEditorPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'posts/:id/edit',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PostEditorPage />
           </Suspense>
         ),
       },

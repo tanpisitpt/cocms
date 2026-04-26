@@ -7,7 +7,9 @@ import KeyvRedis from '@keyv/redis';
 import { envValidationSchema } from '../config/env.validation';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { ScheduleModule } from '@nestjs/schedule';
 import { AuthModule } from '../auth/auth.module';
+import { PostsModule } from '../posts/posts.module';
 
 @Module({
   imports: [
@@ -38,7 +40,9 @@ import { AuthModule } from '../auth/auth.module';
         ttl: 60_000,
       }),
     }),
+    ScheduleModule.forRoot(),
     AuthModule,
+    PostsModule,
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

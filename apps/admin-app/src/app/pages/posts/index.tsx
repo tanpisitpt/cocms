@@ -1,3 +1,1 @@
-export function Page() {
-  return <div />;
-}
+export { PostsListPage as Page } from './posts-list.page';

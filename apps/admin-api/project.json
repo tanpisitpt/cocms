@@ -43,7 +43,7 @@
     "migration-generate": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "bunx typeorm-ts-node-commonjs migration:generate {args.name} -d src/config/data-source.ts",
+        "command": "bunx typeorm-ts-node-commonjs migration:generate src/migrations/{args.name} -d src/config/data-source.ts",
         "cwd": "apps/admin-api",
         "envFile": "apps/admin-api/.env",
         "env": {

@@ -99,25 +99,25 @@ FAIL before any implementation task in the same story begins.
 
 ### Tests for User Story 1 (RED) ⚠️ Write these FIRST — ensure they FAIL
 
-- [ ] T040 [P] [US1] Write failing unit tests for PostsService (create, findAll with filters, findOne, update, remove, slug uniqueness, Author ownership) — `apps/admin-api/src/posts/posts.service.spec.ts`
-- [ ] T041 [P] [US1] Write failing integration tests for GET/POST /v1/posts and GET/PATCH/DELETE /v1/posts/:id — `apps/admin-api/src/posts/posts.controller.spec.ts`
-- [ ] T042 [P] [US1] Write failing tests for PostsListPage (renders list, filters, delete confirmation) — `apps/admin-app/src/app/pages/posts/posts-list.page.spec.tsx`
-- [ ] T043 [P] [US1] Write failing tests for PostEditorPage (renders form, submits create, submits update) — `apps/admin-app/src/app/pages/posts/post-editor.page.spec.tsx`
+- [x] T040 [P] [US1] Write failing unit tests for PostsService (create, findAll with filters, findOne, update, remove, slug uniqueness, Author ownership) — `apps/admin-api/src/posts/posts.service.spec.ts`
+- [x] T041 [P] [US1] Write failing integration tests for GET/POST /v1/posts and GET/PATCH/DELETE /v1/posts/:id — `apps/admin-api/src/posts/posts.controller.spec.ts`
+- [x] T042 [P] [US1] Write failing tests for PostsListPage (renders list, filters, delete confirmation) — `apps/admin-app/src/app/pages/posts/posts-list.page.spec.tsx`
+- [x] T043 [P] [US1] Write failing tests for PostEditorPage (renders form, submits create, submits update) — `apps/admin-app/src/app/pages/posts/post-editor.page.spec.tsx`
 
 ### Implementation for User Story 1 (GREEN)
 
-- [ ] T044 [P] [US1] Create Post entity with all columns from data-model.md including many-to-many relations to categories and tags — `apps/admin-api/src/posts/entities/post.entity.ts`
-- [ ] T045 [US1] Create TypeORM migration for posts, post_categories, post_tags tables (featured_image_id as plain uuid nullable — FK added in US5) — `apps/admin-api/src/migrations/<timestamp>-Posts.ts`
-- [ ] T046 [US1] Run migration — `bunx nx run admin-api:migration:run`
-- [ ] T047 [US1] Generate PostsModule scaffold — `bunx nx g @nx/nest:module posts --project=admin-api --directory=src/posts`
-- [ ] T048 [P] [US1] Create CreatePostDto and UpdatePostDto with class-validator constraints — `apps/admin-api/src/posts/dto/`
-- [ ] T049 [US1] Implement PostsService (CRUD, slugify + uniqueness check, Author ownership filter, status validation) — `apps/admin-api/src/posts/posts.service.ts`
-- [ ] T050 [US1] Implement PostsController (GET /v1/posts with query filters, POST, GET /:id, PATCH /:id, DELETE /:id) with JwtAuthGuard + RolesGuard — `apps/admin-api/src/posts/posts.controller.ts`
-- [ ] T051 [US1] Create PostSchedulerService with @Cron every-minute job to publish scheduled posts — `apps/admin-api/src/scheduler/post-scheduler.service.ts`
-- [ ] T052 [P] [US1] Create posts API client (list with params, create, getById, update, delete) — `apps/admin-app/src/app/api/posts.api.ts`
-- [ ] T053 [US1] Implement RichTextEditor Tiptap component (StarterKit + Link extension, controlled value) — `apps/admin-app/src/app/components/rich-text-editor/rich-text-editor.tsx`
-- [ ] T054 [US1] Implement PostsListPage (table with status/author/category filters, search, pagination, delete with confirmation) — `apps/admin-app/src/app/pages/posts/posts-list.page.tsx`
-- [ ] T055 [US1] Implement PostEditorPage (create/edit form: title, RichTextEditor, slug, status select, scheduled_at picker, category multi-select, tag multi-select) — `apps/admin-app/src/app/pages/posts/post-editor.page.tsx`
+- [x] T044 [P] [US1] Create Post entity with all columns from data-model.md including many-to-many relations to categories and tags — `apps/admin-api/src/posts/entities/post.entity.ts`
+- [x] T045 [US1] Create TypeORM migration for posts, post_categories, post_tags tables (featured_image_id as plain uuid nullable — FK added in US5) — `apps/admin-api/src/migrations/<timestamp>-Posts.ts`
+- [x] T046 [US1] Run migration — `bunx nx run admin-api:migration-run`
+- [x] T047 [US1] Generate PostsModule scaffold — `bunx nx g @nx/nest:module posts --project=admin-api --directory=src/posts`
+- [x] T048 [P] [US1] Create CreatePostDto and UpdatePostDto with class-validator constraints — `apps/admin-api/src/posts/dto/`
+- [x] T049 [US1] Implement PostsService (CRUD, slugify + uniqueness check, Author ownership filter, status validation) — `apps/admin-api/src/posts/posts.service.ts`
+- [x] T050 [US1] Implement PostsController (GET /v1/posts with query filters, POST, GET /:id, PATCH /:id, DELETE /:id) with JwtAuthGuard + RolesGuard — `apps/admin-api/src/posts/posts.controller.ts`
+- [x] T051 [US1] Create PostSchedulerService with @Cron every-minute job to publish scheduled posts — `apps/admin-api/src/scheduler/post-scheduler.service.ts`
+- [x] T052 [P] [US1] Create posts API client (list with params, create, getById, update, delete) — `apps/admin-app/src/app/api/posts.api.ts`
+- [x] T053 [US1] Implement RichTextEditor Tiptap component (StarterKit + Link extension, controlled value) — `apps/admin-app/src/app/components/rich-text-editor/rich-text-editor.tsx`
+- [x] T054 [US1] Implement PostsListPage (table with status/author/category filters, search, pagination, delete with confirmation) — `apps/admin-app/src/app/pages/posts/posts-list.page.tsx`
+- [x] T055 [US1] Implement PostEditorPage (create/edit form: title, RichTextEditor, slug, status select, scheduled_at picker, category multi-select, tag multi-select) — `apps/admin-app/src/app/pages/posts/post-editor.page.tsx`
 
 **Checkpoint**: User Story 1 fully functional and testable independently.
 
