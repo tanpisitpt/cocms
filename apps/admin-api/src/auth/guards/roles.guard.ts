@@ -9,6 +9,13 @@ import { UserRole } from '../../users/entities/user.entity';
 import { JwtPayload } from '../strategies/jwt.strategy';
 import type { Request } from 'express';
 
+const ROLE_HIERARCHY: Record<UserRole, number> = {
+  [UserRole.SUPER_ADMIN]: 4,
+  [UserRole.ADMIN]: 3,
+  [UserRole.EDITOR]: 2,
+  [UserRole.AUTHOR]: 1,
+};
+
 @Injectable()
 export class RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
@@ -23,7 +30,10 @@ export class RolesGuard implements CanActivate {
     }
     const request = context.switchToHttp().getRequest<Request>();
     const user = (request as Request & { user: JwtPayload }).user;
-    if (user?.role === UserRole.SUPER_ADMIN) return true;
-    return requiredRoles.some((role) => user?.role === role);
+    if (!user?.role) return false;
+    const userLevel = ROLE_HIERARCHY[user.role] ?? 0;
+    return requiredRoles.some(
+      (required) => userLevel >= (ROLE_HIERARCHY[required] ?? 0),
+    );
   }
 }

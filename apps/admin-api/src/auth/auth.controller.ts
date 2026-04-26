@@ -22,7 +22,7 @@ import { User } from '../users/entities/user.entity';
 import type { JwtPayload } from './strategies/jwt.strategy';
 
 const REFRESH_TOKEN_COOKIE = 'refresh_token';
-const COOKIE_PATH = '/auth';
+const COOKIE_PATH = '/v1/auth';
 
 @Controller('auth')
 export class AuthController {

@@ -68,7 +68,7 @@ export class PostsController {
 
   @Version('1')
   @Post()
-  @Roles(UserRole.ADMIN, UserRole.EDITOR, UserRole.AUTHOR)
+  @Roles(UserRole.AUTHOR)
   @HttpCode(HttpStatus.CREATED)
   create(@Body() dto: CreatePostDto, @CurrentUser() user: JwtPayload) {
     return this.postsService.create(dto, user.sub);
