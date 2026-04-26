@@ -78,7 +78,6 @@ export class AuthController {
   }
 
   @Version('1')
-  @UseGuards(JwtAuthGuard)
   @Delete('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
   async logout(
