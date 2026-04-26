@@ -40,7 +40,7 @@
         "passWithNoTests": true
       }
     },
-    "migration:generate": {
+    "migration-generate": {
       "executor": "nx:run-commands",
       "options": {
         "command": "bunx typeorm-ts-node-commonjs migration:generate {args.name} -d src/config/data-source.ts",
@@ -51,7 +51,7 @@
         }
       }
     },
-    "migration:run": {
+    "migration-run": {
       "executor": "nx:run-commands",
       "options": {
         "command": "bunx typeorm-ts-node-commonjs migration:run -d src/config/data-source.ts",
@@ -62,7 +62,7 @@
         }
       }
     },
-    "migration:revert": {
+    "migration-revert": {
       "executor": "nx:run-commands",
       "options": {
         "command": "bunx typeorm-ts-node-commonjs migration:revert -d src/config/data-source.ts",
