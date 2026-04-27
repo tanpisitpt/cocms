@@ -11,6 +11,8 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { AuthModule } from '../auth/auth.module';
 import { PostsModule } from '../posts/posts.module';
 import { PagesModule } from '../pages/pages.module';
+import { CategoriesModule } from '../categories/categories.module';
+import { TagsModule } from '../tags/tags.module';
 
 @Module({
   imports: [
@@ -45,6 +47,8 @@ import { PagesModule } from '../pages/pages.module';
     AuthModule,
     PostsModule,
     PagesModule,
+    CategoriesModule,
+    TagsModule,
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

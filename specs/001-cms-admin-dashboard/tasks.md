@@ -160,27 +160,27 @@ FAIL before any implementation task in the same story begins.
 
 ### Tests for User Story 3 (RED) ⚠️ Write these FIRST
 
-- [ ] T069 [P] [US3] Write failing unit tests for CategoriesService (CRUD, slug uniqueness, delete cascades associations not posts) — `apps/admin-api/src/categories/categories.service.spec.ts`
-- [ ] T070 [P] [US3] Write failing unit tests for TagsService (CRUD, slug uniqueness, delete cascades associations not posts) — `apps/admin-api/src/tags/tags.service.spec.ts`
-- [ ] T071 [P] [US3] Write failing integration tests for /v1/categories endpoints — `apps/admin-api/src/categories/categories.controller.spec.ts`
-- [ ] T072 [P] [US3] Write failing integration tests for /v1/tags endpoints — `apps/admin-api/src/tags/tags.controller.spec.ts`
+- [x] T069 [P] [US3] Write failing unit tests for CategoriesService (CRUD, slug uniqueness, delete cascades associations not posts) — `apps/admin-api/src/categories/categories.service.spec.ts`
+- [x] T070 [P] [US3] Write failing unit tests for TagsService (CRUD, slug uniqueness, delete cascades associations not posts) — `apps/admin-api/src/tags/tags.service.spec.ts`
+- [x] T071 [P] [US3] Write failing integration tests for /v1/categories endpoints — `apps/admin-api/src/categories/categories.controller.spec.ts`
+- [x] T072 [P] [US3] Write failing integration tests for /v1/tags endpoints — `apps/admin-api/src/tags/tags.controller.spec.ts`
 
 ### Implementation for User Story 3 (GREEN)
 
-- [ ] T073 [P] [US3] Create Category entity with self-referential parent_id — `apps/admin-api/src/categories/entities/category.entity.ts`
-- [ ] T074 [P] [US3] Create Tag entity (flat, no parent) — `apps/admin-api/src/tags/entities/tag.entity.ts`
-- [ ] T075 [US3] Create TypeORM migration for categories and tags tables — `apps/admin-api/src/migrations/<timestamp>-Taxonomies.ts`
-- [ ] T076 [US3] Run migration — `bunx nx run admin-api:migration:run`
-- [ ] T077 [P] [US3] Generate CategoriesModule scaffold — `bunx nx g @nx/nest:module categories --project=admin-api --directory=src/categories`
-- [ ] T078 [P] [US3] Generate TagsModule scaffold — `bunx nx g @nx/nest:module tags --project=admin-api --directory=src/tags`
-- [ ] T079 [P] [US3] Create CreateCategoryDto + UpdateCategoryDto — `apps/admin-api/src/categories/dto/`
-- [ ] T080 [P] [US3] Create CreateTagDto + UpdateTagDto — `apps/admin-api/src/tags/dto/`
-- [ ] T081 [P] [US3] Implement CategoriesService and CategoriesController (GET/POST/PATCH/DELETE /v1/categories) — `apps/admin-api/src/categories/`
-- [ ] T082 [P] [US3] Implement TagsService and TagsController (GET/POST/PATCH/DELETE /v1/tags) — `apps/admin-api/src/tags/`
-- [ ] T083 [P] [US3] Create categories API client — `apps/admin-app/src/app/api/categories.api.ts`
-- [ ] T084 [P] [US3] Create tags API client — `apps/admin-app/src/app/api/tags.api.ts`
-- [ ] T085 [US3] Implement CategoriesPage (nested tree view, inline create/edit/delete, slug auto-fill) — `apps/admin-app/src/app/pages/categories/categories.page.tsx`
-- [ ] T086 [US3] Implement TagsPage (flat list, inline create/edit/delete, slug auto-fill) — `apps/admin-app/src/app/pages/tags/tags.page.tsx`
+- [x] T073 [P] [US3] Create Category entity with self-referential parent_id — `apps/admin-api/src/categories/entities/category.entity.ts`
+- [x] T074 [P] [US3] Create Tag entity (flat, no parent) — `apps/admin-api/src/tags/entities/tag.entity.ts`
+- [x] T075 [US3] Create TypeORM migration for categories parent_id FK + index — `apps/admin-api/src/migrations/1777280656419-TaxonomiesSchema.ts`
+- [ ] T076 [US3] Run migration — `bunx nx run admin-api:migration-run` (requires Docker up)
+- [x] T077 [P] [US3] Generate CategoriesModule scaffold — `apps/admin-api/src/categories/categories.module.ts`
+- [x] T078 [P] [US3] Generate TagsModule scaffold — `apps/admin-api/src/tags/tags.module.ts`
+- [x] T079 [P] [US3] Create CreateCategoryDto + UpdateCategoryDto — `apps/admin-api/src/categories/dto/`
+- [x] T080 [P] [US3] Create CreateTagDto + UpdateTagDto — `apps/admin-api/src/tags/dto/`
+- [x] T081 [P] [US3] Implement CategoriesService and CategoriesController (GET/POST/PATCH/DELETE /v1/categories) — `apps/admin-api/src/categories/`
+- [x] T082 [P] [US3] Implement TagsService and TagsController (GET/POST/PATCH/DELETE /v1/tags) — `apps/admin-api/src/tags/`
+- [x] T083 [P] [US3] Create categories API client — `apps/admin-app/src/app/api/categories.api.ts`
+- [x] T084 [P] [US3] Create tags API client — `apps/admin-app/src/app/api/tags.api.ts`
+- [x] T085 [US3] Implement CategoriesPage (tree view with ↳ indent, inline create/edit/delete, slug auto-fill) — `apps/admin-app/src/app/pages/categories/index.tsx`
+- [x] T086 [US3] Implement TagsPage (flat list, inline create/edit/delete, slug auto-fill) — `apps/admin-app/src/app/pages/tags/index.tsx`
 
 **Checkpoint**: All three user stories independently functional; category/tag dropdowns in PostEditor are now populated.
 
