@@ -1,10 +1,18 @@
 import { createContext, useContext, useState, useCallback } from 'react';
 
-interface User {
+export interface User {
   id: string;
   fullName: string;
   email: string;
   role: string;
+}
+
+function decodeJwt(token: string): { sub: string; email: string; role: string } | null {
+  try {
+    return JSON.parse(atob(token.split('.')[1])) as { sub: string; email: string; role: string };
+  } catch {
+    return null;
+  }
 }
 
 interface LoginPayload {
@@ -37,6 +45,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback((payload: LoginPayload) => {
     localStorage.setItem('access_token', payload.access_token);
+    const decoded = decodeJwt(payload.access_token);
+    if (decoded) {
+      const u: User = { id: decoded.sub, fullName: '', email: decoded.email, role: decoded.role };
+      localStorage.setItem('user', JSON.stringify(u));
+      setUser(u);
+    }
     setAccessToken(payload.access_token);
   }, []);
 

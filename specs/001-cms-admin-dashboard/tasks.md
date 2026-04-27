@@ -194,20 +194,20 @@ FAIL before any implementation task in the same story begins.
 
 ### Tests for User Story 4 (RED) ⚠️ Write these FIRST
 
-- [ ] T087 [P] [US4] Write failing unit tests for UsersService (create, list, update, deactivate + last-super-admin guard) — `apps/admin-api/src/users/users.service.spec.ts`
-- [ ] T088 [P] [US4] Write failing integration tests for GET/POST /v1/users, GET/PATCH /v1/users/:id, PATCH /v1/users/:id/deactivate — `apps/admin-api/src/users/users.controller.spec.ts`
-- [ ] T089 [P] [US4] Write failing tests for UsersListPage (renders users, filters by role/status, shows deactivate button for Admin only) — `apps/admin-app/src/app/pages/users/users-list.page.spec.tsx`
+- [x] T087 [P] [US4] Write failing unit tests for UsersService (create, list, update, deactivate + last-super-admin guard) — `apps/admin-api/src/users/users.service.spec.ts`
+- [x] T088 [P] [US4] Write failing integration tests for GET/POST /v1/users, GET/PATCH /v1/users/:id, PATCH /v1/users/:id/deactivate — `apps/admin-api/src/users/users.controller.spec.ts`
+- [x] T089 [P] [US4] Write failing tests for UsersListPage (renders users, filters by role/status, shows deactivate button for Admin only) — `apps/admin-app/src/app/pages/users/users-list.page.spec.tsx`
 
 ### Implementation for User Story 4 (GREEN)
 
-- [ ] T090 [US4] Generate UsersModule scaffold — `bunx nx g @nx/nest:module users --project=admin-api --directory=src/users`
-- [ ] T091 [P] [US4] Create CreateUserDto + UpdateUserDto with role and status validation — `apps/admin-api/src/users/dto/`
-- [ ] T092 [US4] Implement UsersService (CRUD, password hashing with bcrypt, deactivate with last-super-admin guard, invalidate refresh tokens on deactivate) — `apps/admin-api/src/users/users.service.ts`
-- [ ] T093 [US4] Implement UsersController (GET /v1/users, POST, GET /:id, PATCH /:id, PATCH /:id/deactivate) restricted to Admin/Super Admin — `apps/admin-api/src/users/users.controller.ts`
-- [ ] T094 [P] [US4] Create users API client — `apps/admin-app/src/app/api/users.api.ts`
-- [ ] T095 [US4] Implement UsersListPage (table with role/status filter, search, create/edit actions, deactivate with confirmation) — `apps/admin-app/src/app/pages/users/users-list.page.tsx`
-- [ ] T096 [US4] Implement UserFormPage (create/edit: full_name, email, password, role selector) — `apps/admin-app/src/app/pages/users/user-form.page.tsx`
-- [ ] T097 [US4] Enforce role-based route guarding in ProtectedRoute — Admin/Super Admin routes for /users; Author route restrictions — `apps/admin-app/src/app/components/protected-route/protected-route.tsx`
+- [x] T090 [US4] Generate UsersModule scaffold — `bunx nx g @nx/nest:module users --project=admin-api --directory=src/users`
+- [x] T091 [P] [US4] Create CreateUserDto + UpdateUserDto with role and status validation — `apps/admin-api/src/users/dto/`
+- [x] T092 [US4] Implement UsersService (CRUD, password hashing with bcrypt, deactivate with last-super-admin guard, invalidate refresh tokens on deactivate) — `apps/admin-api/src/users/users.service.ts`
+- [x] T093 [US4] Implement UsersController (GET /v1/users, POST, GET /:id, PATCH /:id, PATCH /:id/deactivate) restricted to Admin/Super Admin — `apps/admin-api/src/users/users.controller.ts`
+- [x] T094 [P] [US4] Create users API client — `apps/admin-app/src/app/api/users.api.ts`
+- [x] T095 [US4] Implement UsersListPage (table with role/status filter, search, create/edit actions, deactivate with confirmation) — `apps/admin-app/src/app/pages/users/users-list.page.tsx`
+- [x] T096 [US4] Implement UserFormPage (create/edit: full_name, email, password, role selector) — `apps/admin-app/src/app/pages/users/user-form.page.tsx`
+- [x] T097 [US4] Enforce role-based route guarding in ProtectedRoute — Admin/Super Admin routes for /users; Author route restrictions — `apps/admin-app/src/app/components/protected-route/protected-route.tsx`
 
 **Checkpoint**: All four user stories independently functional; role-based access enforced across the dashboard.
 

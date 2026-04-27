@@ -31,7 +31,7 @@ export class RolesGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<Request>();
     const user = (request as Request & { user: JwtPayload }).user;
     if (!user?.role) return false;
-    const userLevel = ROLE_HIERARCHY[user.role] ?? 0;
+    const userLevel = ROLE_HIERARCHY[user.role as UserRole] ?? 0;
     return requiredRoles.some(
       (required) => userLevel >= (ROLE_HIERARCHY[required] ?? 0),
     );

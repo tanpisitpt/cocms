@@ -13,6 +13,7 @@ import { PostsModule } from '../posts/posts.module';
 import { PagesModule } from '../pages/pages.module';
 import { CategoriesModule } from '../categories/categories.module';
 import { TagsModule } from '../tags/tags.module';
+import { UsersModule } from '../users/users.module';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { TagsModule } from '../tags/tags.module';
     PagesModule,
     CategoriesModule,
     TagsModule,
+    UsersModule,
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

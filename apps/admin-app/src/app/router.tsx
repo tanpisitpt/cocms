@@ -17,7 +17,12 @@ const PageEditorPage = lazy(() =>
 const CategoriesPage = lazy(() => import('./pages/categories/index').then((m) => ({ default: m.Page })));
 const TagsPage = lazy(() => import('./pages/tags/index').then((m) => ({ default: m.Page })));
 const MediaPage = lazy(() => import('./pages/media/index').then((m) => ({ default: m.Page })));
-const UsersPage = lazy(() => import('./pages/users/index').then((m) => ({ default: m.Page })));
+const UsersListPage = lazy(() =>
+  import('./pages/users/users-list.page').then((m) => ({ default: m.UsersListPage })),
+);
+const UserFormPage = lazy(() =>
+  import('./pages/users/user-form.page').then((m) => ({ default: m.UserFormPage })),
+);
 
 function Loading() {
   return <div className="flex h-full items-center justify-center text-muted-foreground">Loading…</div>;
@@ -119,9 +124,31 @@ export const router: ReturnType<typeof createBrowserRouter> = createBrowserRoute
       {
         path: 'users',
         element: (
-          <Suspense fallback={<Loading />}>
-            <UsersPage />
-          </Suspense>
+          <ProtectedRoute minRole="admin">
+            <Suspense fallback={<Loading />}>
+              <UsersListPage />
+            </Suspense>
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'users/new',
+        element: (
+          <ProtectedRoute minRole="admin">
+            <Suspense fallback={<Loading />}>
+              <UserFormPage />
+            </Suspense>
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'users/:id/edit',
+        element: (
+          <ProtectedRoute minRole="admin">
+            <Suspense fallback={<Loading />}>
+              <UserFormPage />
+            </Suspense>
+          </ProtectedRoute>
         ),
       },
     ],
