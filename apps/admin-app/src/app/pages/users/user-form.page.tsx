@@ -28,6 +28,8 @@ export function UserFormPage() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const [role, setRole] = useState('author');
 
   const { data: user } = useQuery({
@@ -59,6 +61,13 @@ export function UserFormPage() {
 
   function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
+    if (password || !isEdit) {
+      if (password !== confirmPassword) {
+        setPasswordError('Passwords do not match');
+        return;
+      }
+    }
+    setPasswordError('');
     if (isEdit) {
       const payload: usersApi.UpdateUserPayload = {
         full_name: fullName,
@@ -72,13 +81,18 @@ export function UserFormPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
+    <form
+      onSubmit={handleSubmit}
+      autoComplete="off"
+      className="space-y-6 max-w-lg"
+    >
       <h1 className="text-2xl font-bold">{isEdit ? 'Edit User' : 'New User'}</h1>
 
       <div className="space-y-2">
         <Label htmlFor="full_name">Full Name</Label>
         <Input
           id="full_name"
+          autoComplete="off"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
           required
@@ -90,6 +104,7 @@ export function UserFormPage() {
         <Input
           id="email"
           type="email"
+          autoComplete="off"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required={!isEdit}
@@ -104,11 +119,36 @@ export function UserFormPage() {
         <Input
           id="password"
           type="password"
+          autoComplete="new-password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            setPasswordError('');
+          }}
           required={!isEdit}
           minLength={8}
         />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="confirm_password">
+          {isEdit ? 'Confirm New Password' : 'Confirm Password'}
+        </Label>
+        <Input
+          id="confirm_password"
+          type="password"
+          autoComplete="new-password"
+          value={confirmPassword}
+          onChange={(e) => {
+            setConfirmPassword(e.target.value);
+            setPasswordError('');
+          }}
+          required={!isEdit}
+          minLength={8}
+        />
+        {passwordError && (
+          <p className="text-sm text-destructive">{passwordError}</p>
+        )}
       </div>
 
       <div className="space-y-2">

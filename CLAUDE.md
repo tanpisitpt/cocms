@@ -138,3 +138,54 @@ const [parentId, setParentId] = useState<string | undefined>(undefined);
 const [parentId, setParentId] = useState('__none__');
 ...(parentId ? { parent_id: parentId } : {})  // sends '__none__' to API
 ```
+
+### Admin Forms — Autofill & Password Confirmation
+
+**Rule 1 — Disable browser autofill on admin management forms** (user create/edit, any form that is not a login form):
+
+Chrome ignores `autocomplete="off"` on text fields in many versions. The reliable combination is:
+
+```tsx
+// ✅ Correct
+<form autoComplete="off">
+  <Input id="email" type="email" autoComplete="off" ... />
+  <Input id="password" type="password" autoComplete="new-password" ... />
+  <Input id="confirm_password" type="password" autoComplete="new-password" ... />
+</form>
+```
+
+- `autocomplete="off"` on `<form>` and non-password inputs
+- `autocomplete="new-password"` on **all** password inputs — this is the value Chrome actually respects for non-login forms; it signals "creating a new credential" and suppresses stored-credential autofill
+
+**Rule 2 — Confirm password on any form that sets a password:**
+
+Always include a `confirmPassword` state and validate equality in `handleSubmit` before calling the mutation. Never rely on native `pattern` matching because the error UX is inconsistent across browsers.
+
+```tsx
+// ✅ Correct — validate in handleSubmit, show inline error
+const [password, setPassword] = useState('');
+const [confirmPassword, setConfirmPassword] = useState('');
+const [passwordError, setPasswordError] = useState('');
+
+function handleSubmit(e: React.SubmitEvent) {
+  e.preventDefault();
+  if (password !== confirmPassword) {
+    setPasswordError('Passwords do not match');
+    return;
+  }
+  setPasswordError('');
+  // proceed with mutation
+}
+
+// In JSX:
+{passwordError && <p className="text-sm text-destructive">{passwordError}</p>}
+```
+
+On edit forms where password is optional (leave blank = keep current), only validate if `password` is non-empty:
+
+```tsx
+if (password && password !== confirmPassword) {
+  setPasswordError('Passwords do not match');
+  return;
+}
+```
