@@ -86,3 +86,48 @@ bunx nx show project [project name] | bun -e "const d=await Bun.stdin.text(); co
 **Do** : use `bunx nx show project [project name] --json` and read that json file instead, no need to use bun script to parse it!
 
 <!-- additional END -->
+
+## 6. TypeScript & React Conventions
+
+### Form Event Handlers
+
+Use `React.SubmitEvent` for form submit handlers. `React.FormEvent` and `React.FormEvent<HTMLFormElement>` are deprecated in React 19.
+
+```tsx
+// ✅ Correct
+function handleSubmit(e: React.SubmitEvent) {
+  e.preventDefault();
+}
+
+// ❌ Deprecated
+function handleSubmit(e: React.FormEvent) { ... }
+function handleSubmit(e: React.FormEvent<HTMLFormElement>) { ... }
+```
+
+### Optional Select Values
+
+Never use sentinel strings (e.g. `'__none__'`, `'__all__'`) in component state or API payloads. Store optional selections as `string | undefined`. Use the Shadcn `Select` placeholder for the unset state and a `Clear` button to reset:
+
+```tsx
+// ✅ Correct
+const [parentId, setParentId] = useState<string | undefined>(undefined);
+
+<div className="flex items-center gap-2">
+  <Select value={parentId} onValueChange={setParentId}>
+    <SelectTrigger><SelectValue placeholder="None" /></SelectTrigger>
+    <SelectContent>{options.map(...)}</SelectContent>
+  </Select>
+  {parentId && (
+    <Button type="button" variant="ghost" size="sm" onClick={() => setParentId(undefined)}>
+      Clear
+    </Button>
+  )}
+</div>
+
+// In payload — no guard needed, undefined is already falsy:
+...(parentId ? { parent_id: parentId } : {})
+
+// ❌ Wrong — sentinel leaks into state and payload
+const [parentId, setParentId] = useState('');
+<SelectItem value="__none__">None</SelectItem>
+```

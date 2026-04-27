@@ -69,7 +69,7 @@ export function PostEditorPage() {
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
     const payload: postsApi.CreatePostPayload = {
       title,

@@ -30,7 +30,7 @@ export function PageEditorPage() {
   const [slug, setSlug] = useState('');
   const [content, setContent] = useState('');
   const [status, setStatus] = useState<pagesApi.PageStatus>('draft');
-  const [parentId, setParentId] = useState<string>('');
+  const [parentId, setParentId] = useState<string | undefined>(undefined);
   const [slugTouched, setSlugTouched] = useState(false);
 
   const { data: page } = useQuery({
@@ -50,7 +50,7 @@ export function PageEditorPage() {
       setSlug(page.slug);
       setContent(page.content);
       setStatus(page.status);
-      setParentId(page.parentId ?? '');
+      setParentId(page.parentId ?? undefined);
       setSlugTouched(true);
     }
   }, [page]);
@@ -73,14 +73,14 @@ export function PageEditorPage() {
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
     const payload: pagesApi.CreatePagePayload = {
       title,
       slug,
       content,
       status,
-      ...(parentId && parentId !== '__none__' ? { parent_id: parentId } : {}),
+      ...(parentId ? { parent_id: parentId } : {}),
     };
     if (isEdit) {
       updateMutation.mutate(payload);
@@ -141,19 +141,30 @@ export function PageEditorPage() {
 
       <div className="space-y-2">
         <Label htmlFor="parent">Parent Page</Label>
-        <Select value={parentId} onValueChange={setParentId}>
-          <SelectTrigger id="parent">
-            <SelectValue placeholder="None (top-level)" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="__none__">None (top-level)</SelectItem>
-            {parentOptions.map((p) => (
-              <SelectItem key={p.id} value={p.id}>
-                {p.title}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="flex items-center gap-2">
+          <Select value={parentId} onValueChange={setParentId}>
+            <SelectTrigger id="parent" className="flex-1">
+              <SelectValue placeholder="None (top-level)" />
+            </SelectTrigger>
+            <SelectContent>
+              {parentOptions.map((p) => (
+                <SelectItem key={p.id} value={p.id}>
+                  {p.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {parentId && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setParentId(undefined)}
+            >
+              Clear
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="flex gap-2">
