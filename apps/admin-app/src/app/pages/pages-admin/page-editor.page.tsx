@@ -21,6 +21,8 @@ const STATUS_OPTIONS: { label: string; value: pagesApi.PageStatus }[] = [
   { label: 'Archived', value: 'archived' },
 ];
 
+const NO_PARENT = '__none__';
+
 export function PageEditorPage() {
   const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
@@ -30,7 +32,7 @@ export function PageEditorPage() {
   const [slug, setSlug] = useState('');
   const [content, setContent] = useState('');
   const [status, setStatus] = useState<pagesApi.PageStatus>('draft');
-  const [parentId, setParentId] = useState<string | undefined>(undefined);
+  const [parentId, setParentId] = useState<string | null>(null);
   const [slugTouched, setSlugTouched] = useState(false);
 
   const { data: page } = useQuery({
@@ -50,7 +52,7 @@ export function PageEditorPage() {
       setSlug(page.slug);
       setContent(page.content);
       setStatus(page.status);
-      setParentId(page.parentId ?? undefined);
+      setParentId(page.parentId);
       setSlugTouched(true);
     }
   }, [page]);
@@ -141,30 +143,22 @@ export function PageEditorPage() {
 
       <div className="space-y-2">
         <Label htmlFor="parent">Parent Page</Label>
-        <div className="flex items-center gap-2">
-          <Select value={parentId} onValueChange={setParentId}>
-            <SelectTrigger id="parent" className="flex-1">
-              <SelectValue placeholder="None (top-level)" />
-            </SelectTrigger>
-            <SelectContent>
-              {parentOptions.map((p) => (
-                <SelectItem key={p.id} value={p.id}>
-                  {p.title}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {parentId && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setParentId(undefined)}
-            >
-              Clear
-            </Button>
-          )}
-        </div>
+        <Select
+          value={parentId ?? NO_PARENT}
+          onValueChange={(v) => setParentId(v === NO_PARENT ? null : v)}
+        >
+          <SelectTrigger id="parent">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={NO_PARENT}>None (top-level)</SelectItem>
+            {parentOptions.map((p) => (
+              <SelectItem key={p.id} value={p.id}>
+                {p.title}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="flex gap-2">

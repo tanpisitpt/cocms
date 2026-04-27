@@ -106,28 +106,35 @@ function handleSubmit(e: React.FormEvent<HTMLFormElement>) { ... }
 
 ### Optional Select Values
 
-Never use sentinel strings (e.g. `'__none__'`, `'__all__'`) in component state or API payloads. Store optional selections as `string | undefined`. Use the Shadcn `Select` placeholder for the unset state and a `Clear` button to reset:
+Radix UI `Select` in controlled mode does not respond to `undefined` as a reset
+value — passing `undefined` back cannot deselect a previously chosen item.
+
+**Rule:** Store optional selections as `string | null` (`null` = nothing selected).
+Map `null` ↔ a local sentinel constant **only** at the Select boundary. The
+sentinel must never appear in component state or API payloads.
 
 ```tsx
-// ✅ Correct
-const [parentId, setParentId] = useState<string | undefined>(undefined);
+// ✅ Correct — sentinel lives only inside the Select props
+const NO_PARENT = '__none__';
+const [parentId, setParentId] = useState<string | null>(null);
 
-<div className="flex items-center gap-2">
-  <Select value={parentId} onValueChange={setParentId}>
-    <SelectTrigger><SelectValue placeholder="None" /></SelectTrigger>
-    <SelectContent>{options.map(...)}</SelectContent>
-  </Select>
-  {parentId && (
-    <Button type="button" variant="ghost" size="sm" onClick={() => setParentId(undefined)}>
-      Clear
-    </Button>
-  )}
-</div>
+<Select
+  value={parentId ?? NO_PARENT}
+  onValueChange={(v) => setParentId(v === NO_PARENT ? null : v)}
+>
+  <SelectItem value={NO_PARENT}>None (top-level)</SelectItem>
+  {options.map((o) => <SelectItem key={o.id} value={o.id}>{o.label}</SelectItem>)}
+</Select>
 
-// In payload — no guard needed, undefined is already falsy:
+// In payload — null is falsy, no extra guard needed:
 ...(parentId ? { parent_id: parentId } : {})
 
+// ❌ Wrong — undefined does not reset Radix Select
+const [parentId, setParentId] = useState<string | undefined>(undefined);
+<Select value={parentId} onValueChange={setParentId}>...</Select>
+// Clicking "Clear" with setParentId(undefined) has no visible effect.
+
 // ❌ Wrong — sentinel leaks into state and payload
-const [parentId, setParentId] = useState('');
-<SelectItem value="__none__">None</SelectItem>
+const [parentId, setParentId] = useState('__none__');
+...(parentId ? { parent_id: parentId } : {})  // sends '__none__' to API
 ```
