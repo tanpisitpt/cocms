@@ -80,7 +80,7 @@ export function PageEditorPage() {
       slug,
       content,
       status,
-      ...(parentId ? { parent_id: parentId } : {}),
+      ...(parentId && parentId !== '__none__' ? { parent_id: parentId } : {}),
     };
     if (isEdit) {
       updateMutation.mutate(payload);

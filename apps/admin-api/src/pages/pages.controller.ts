@@ -12,8 +12,8 @@ import {
   UseGuards,
   Version,
 } from '@nestjs/common';
-import { IsEnum, IsOptional, IsUUID, IsNumberString } from 'class-validator';
-import { Transform } from 'class-transformer';
+import { IsEnum, IsInt, IsOptional, IsUUID, Min } from 'class-validator';
+import { Type } from 'class-transformer';
 import { PagesService } from './pages.service';
 import { CreatePageDto } from './dto/create-page.dto';
 import { UpdatePageDto } from './dto/update-page.dto';
@@ -39,13 +39,15 @@ class ListPagesQueryDto {
   parent_id?: string;
 
   @IsOptional()
-  @IsNumberString()
-  @Transform(({ value }: { value: string }) => parseInt(value, 10))
+  @IsInt()
+  @Min(1)
+  @Type(() => Number)
   page?: number;
 
   @IsOptional()
-  @IsNumberString()
-  @Transform(({ value }: { value: string }) => parseInt(value, 10))
+  @IsInt()
+  @Min(1)
+  @Type(() => Number)
   limit?: number;
 }
 
