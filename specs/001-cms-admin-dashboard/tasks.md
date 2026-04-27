@@ -131,22 +131,22 @@ FAIL before any implementation task in the same story begins.
 
 ### Tests for User Story 2 (RED) ⚠️ Write these FIRST
 
-- [ ] T056 [P] [US2] Write failing unit tests for PagesService (CRUD, slug uniqueness, parent hierarchy) — `apps/admin-api/src/pages/pages.service.spec.ts`
-- [ ] T057 [P] [US2] Write failing integration tests for GET/POST /v1/pages and GET/PATCH/DELETE /v1/pages/:id — `apps/admin-api/src/pages/pages.controller.spec.ts`
-- [ ] T058 [P] [US2] Write failing tests for PagesListPage (renders list, hierarchy display, delete) — `apps/admin-app/src/app/pages/pages-admin/pages-list.page.spec.tsx`
+- [x] T056 [P] [US2] Write failing unit tests for PagesService (CRUD, slug uniqueness, parent hierarchy) — `apps/admin-api/src/pages/pages.service.spec.ts`
+- [x] T057 [P] [US2] Write failing integration tests for GET/POST /v1/pages and GET/PATCH/DELETE /v1/pages/:id — `apps/admin-api/src/pages/pages.controller.spec.ts`
+- [x] T058 [P] [US2] Write failing tests for PagesListPage (renders list, hierarchy display, delete) — `apps/admin-app/src/app/pages/pages-admin/pages-list.page.spec.tsx`
 
 ### Implementation for User Story 2 (GREEN)
 
-- [ ] T059 [P] [US2] Create Page entity with self-referential parent_id and status enum (no 'scheduled' status) — `apps/admin-api/src/pages/entities/page.entity.ts`
-- [ ] T060 [US2] Create TypeORM migration for pages table (featured_image_id as plain uuid nullable — FK added in US5) — `apps/admin-api/src/migrations/<timestamp>-Pages.ts`
-- [ ] T061 [US2] Run migration — `bunx nx run admin-api:migration:run`
-- [ ] T062 [US2] Generate PagesModule scaffold — `bunx nx g @nx/nest:module pages --project=admin-api --directory=src/pages`
-- [ ] T063 [P] [US2] Create CreatePageDto and UpdatePageDto — `apps/admin-api/src/pages/dto/`
-- [ ] T064 [US2] Implement PagesService (CRUD, slug generation, parent hierarchy validation — prevent circular references) — `apps/admin-api/src/pages/pages.service.ts`
-- [ ] T065 [US2] Implement PagesController (GET /v1/pages, POST, GET /:id, PATCH /:id, DELETE /:id) — `apps/admin-api/src/pages/pages.controller.ts`
-- [ ] T066 [P] [US2] Create pages API client — `apps/admin-app/src/app/api/pages.api.ts`
-- [ ] T067 [US2] Implement PagesListPage (indented tree view, status filter, delete) — `apps/admin-app/src/app/pages/pages-admin/pages-list.page.tsx`
-- [ ] T068 [US2] Implement PageEditorPage (reuses RichTextEditor, parent page selector dropdown) — `apps/admin-app/src/app/pages/pages-admin/page-editor.page.tsx`
+- [x] T059 [P] [US2] Create Page entity with self-referential parent_id and status enum (no 'scheduled' status) — `apps/admin-api/src/pages/entities/page.entity.ts`
+- [x] T060 [US2] Create TypeORM migration for pages table (featured_image_id as plain uuid nullable — FK added in US5) — `apps/admin-api/src/migrations/1777238594007-PagesSchema.ts`
+- [ ] T061 [US2] Run migration — `bunx nx run admin-api:migration-run` (requires Docker up)
+- [x] T062 [US2] Generate PagesModule scaffold — `bunx nx g @nx/nest:module pages --project=admin-api --directory=src/pages`
+- [x] T063 [P] [US2] Create CreatePageDto and UpdatePageDto — `apps/admin-api/src/pages/dto/`
+- [x] T064 [US2] Implement PagesService (CRUD, slug generation, parent hierarchy validation — prevent circular references) — `apps/admin-api/src/pages/pages.service.ts`
+- [x] T065 [US2] Implement PagesController (GET /v1/pages, POST, GET /:id, PATCH /:id, DELETE /:id) — `apps/admin-api/src/pages/pages.controller.ts`
+- [x] T066 [P] [US2] Create pages API client — `apps/admin-app/src/app/api/pages.api.ts`
+- [x] T067 [US2] Implement PagesListPage (indented tree view, status filter, delete) — `apps/admin-app/src/app/pages/pages-admin/pages-list.page.tsx`
+- [x] T068 [US2] Implement PageEditorPage (reuses RichTextEditor, parent page selector dropdown) — `apps/admin-app/src/app/pages/pages-admin/page-editor.page.tsx`
 
 **Checkpoint**: User Stories 1 and 2 both work independently.
 

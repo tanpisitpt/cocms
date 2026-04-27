@@ -10,6 +10,7 @@ import { AppService } from './app.service';
 import { ScheduleModule } from '@nestjs/schedule';
 import { AuthModule } from '../auth/auth.module';
 import { PostsModule } from '../posts/posts.module';
+import { PagesModule } from '../pages/pages.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { PostsModule } from '../posts/posts.module';
     ScheduleModule.forRoot(),
     AuthModule,
     PostsModule,
+    PagesModule,
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

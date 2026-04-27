@@ -8,7 +8,12 @@ const PostsListPage = lazy(() => import('./pages/posts/index').then((m) => ({ de
 const PostEditorPage = lazy(() =>
   import('./pages/posts/post-editor.page').then((m) => ({ default: m.PostEditorPage })),
 );
-const PagesListPage = lazy(() => import('./pages/pages/index').then((m) => ({ default: m.Page })));
+const PagesListPage = lazy(() =>
+  import('./pages/pages-admin/pages-list.page').then((m) => ({ default: m.PagesListPage })),
+);
+const PageEditorPage = lazy(() =>
+  import('./pages/pages-admin/page-editor.page').then((m) => ({ default: m.PageEditorPage })),
+);
 const CategoriesPage = lazy(() => import('./pages/categories/index').then((m) => ({ default: m.Page })));
 const TagsPage = lazy(() => import('./pages/tags/index').then((m) => ({ default: m.Page })));
 const MediaPage = lazy(() => import('./pages/media/index').then((m) => ({ default: m.Page })));
@@ -68,6 +73,22 @@ export const router: ReturnType<typeof createBrowserRouter> = createBrowserRoute
         element: (
           <Suspense fallback={<Loading />}>
             <PagesListPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'pages/new',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PageEditorPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'pages/:id/edit',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PageEditorPage />
           </Suspense>
         ),
       },
