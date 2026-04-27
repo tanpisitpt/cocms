@@ -129,7 +129,7 @@ export function PageEditorPage() {
         <Label htmlFor="status">Status</Label>
         <Select value={status} onValueChange={(v) => setStatus(v as pagesApi.PageStatus)}>
           <SelectTrigger id="status">
-            <SelectValue />
+            <SelectValue>{STATUS_OPTIONS.find((o) => o.value === status)?.label}</SelectValue>
           </SelectTrigger>
           <SelectContent>
             {STATUS_OPTIONS.map((opt) => (

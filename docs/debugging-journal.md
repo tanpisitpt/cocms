@@ -195,3 +195,81 @@ token), always capture and propagate it. Tests must assert on the full return sh
 just the fields they care about most.
 
 ---
+
+## 2026-04-27 — Phase 4 & 5 (Page Management + Taxonomy)
+
+---
+
+### BUG-008 — Radix UI `SelectValue` shows empty when controlled value is set from async data
+
+**Symptom**
+On the post and page edit pages, the status `<Select>` showed an empty trigger after
+loading. The network response contained the correct `status` field (e.g. `"published"`),
+`setStatus` was called, and the `value` prop updated — but the trigger remained blank.
+
+**Root Cause**
+Radix UI `SelectValue` derives its display text by scanning mounted `SelectItem`
+components. Items register their text via React context when they mount. When the
+dropdown is **closed**, `SelectContent` is not mounted, so no items are registered.
+
+When the controlled `value` prop changes externally (e.g. from `'draft'` to
+`'published'` after a `useEffect` fires with fetched data), `SelectValue` can no longer
+find a matching label in the empty registry and renders nothing.
+
+**Fix**
+Pass the derived label as `children` to `SelectValue`. Radix renders `children`
+directly, bypassing the item registry entirely:
+
+```tsx
+// ❌ Before — relies on item registry (empty when dropdown is closed)
+<SelectValue />
+
+// ✅ After — derives label from state; fully reactive
+<SelectValue>{STATUS_OPTIONS.find((o) => o.value === status)?.label}</SelectValue>
+```
+
+**Lesson**
+Any controlled `<Select>` whose initial value comes from an API call (not user
+interaction) must provide the display label explicitly as `SelectValue` children.
+Only selects populated through user interaction (dropdown opened → item clicked) are
+safe to use `<SelectValue />` without children, because the user must open the dropdown
+(mounting items) before selecting.
+
+---
+
+### BUG-009 — TipTap editor: no formatting toolbar and heading styles invisible
+
+**Symptom**
+The rich text editor rendered as a plain textarea with no toolbar. Selecting H1 in the
+editor sent `<h1>` in the HTML payload, but visually the heading looked identical to
+normal text. There was no way to apply formatting without editing raw HTML.
+
+**Root Cause (toolbar)**
+TipTap is a headless editor — it renders only `<EditorContent>` and provides no built-in
+toolbar UI. The `RichTextEditor` component only mounted `<EditorContent>` with no toolbar
+alongside it.
+
+**Root Cause (heading styles)**
+Tailwind's Preflight CSS resets all browser heading defaults (`h1`–`h6` inherit
+`font-size` and `font-weight` from `body`). The `prose prose-sm` class applied to the
+editor content area would restore typographic defaults — but `@tailwindcss/typography`
+was never installed, so `prose` was an unrecognised class with no effect.
+
+**Fix**
+1. Installed `@tailwindcss/typography` at the workspace root (`bun add -D @tailwindcss/typography`).
+2. Registered it in `apps/admin-app/src/styles.css` using Tailwind v4's CSS-first syntax:
+   ```css
+   @plugin "@tailwindcss/typography";
+   ```
+3. Added a `<Toolbar>` component above `<EditorContent>` in `rich-text-editor.tsx` with
+   buttons for Bold, Italic, Strike, H1–H4, Bullet/Ordered list, Blockquote, Code block,
+   and Link. Each button calls the appropriate `editor.chain().focus().*().run()` command.
+   Active state is reflected via `editor.isActive(...)`.
+
+**Lesson**
+Tailwind v4 uses `@plugin` in CSS instead of `require()` in `tailwind.config.js`.
+TipTap is headless — treat the toolbar as application UI, not a library feature. Always
+verify that typography utility classes are actually installed and configured; Tailwind
+silently ignores unknown classes.
+
+---
