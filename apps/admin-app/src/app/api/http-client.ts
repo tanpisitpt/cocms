@@ -27,6 +27,10 @@ httpClient.interceptors.response.use(
     const err = error as import('axios').AxiosError;
     const original = err.config as import('axios').InternalAxiosRequestConfig & { _retry?: boolean };
 
+    if (original.url?.includes('/auth/login')) {
+      return Promise.reject(error);
+    }
+
     if (original.url?.includes('/auth/refresh')) {
       localStorage.removeItem('access_token');
       window.location.href = '/login';

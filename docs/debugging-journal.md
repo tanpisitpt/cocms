@@ -273,3 +273,43 @@ verify that typography utility classes are actually installed and configured; Ta
 silently ignores unknown classes.
 
 ---
+
+### BUG-010 — Login error causes instant page reload instead of showing error message
+
+**Symptom**
+Submitting the login form with wrong credentials caused the page to hard-reload
+instantly. The error message appeared for a fraction of a second before disappearing.
+
+**Root Cause**
+The Axios response interceptor in `http-client.ts` catches all 401 responses and
+attempts a token refresh. `POST /v1/auth/login` returning 401 (wrong credentials)
+matched this handler. The refresh request then also failed (no refresh cookie), hitting
+the failure branch which calls `window.location.href = '/login'` — a hard browser
+navigation. That navigation unmounted the React tree, clearing the error state, and
+reloaded the page.
+
+The guard at the top of the interceptor only excluded `/auth/refresh`:
+```ts
+// Before — login 401s fell through to the refresh-retry logic
+if (original.url?.includes('/auth/refresh')) { ... }
+```
+
+**Fix**
+Added an early bail-out for `/auth/login` before the refresh-retry logic. A 401 from
+the login endpoint should always propagate as a plain rejection so the mutation's
+`isError` state can render the error message:
+
+```ts
+if (original.url?.includes('/auth/login')) {
+  return Promise.reject(error);
+}
+```
+
+**Lesson**
+Every authentication-related endpoint (`/auth/login`, `/auth/refresh`, `/auth/logout`)
+must be explicitly excluded from the 401 refresh-retry interceptor. The interceptor
+is intended only for resource requests with expired access tokens — applying it to
+auth endpoints creates feedback loops or, worse, hard page reloads on credential
+errors.
+
+---

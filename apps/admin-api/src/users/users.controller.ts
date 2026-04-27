@@ -54,6 +54,13 @@ export class UsersController {
   }
 
   @Version('1')
+  @Patch(':id/reactivate')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  reactivate(@Param('id') id: string) {
+    return this.usersService.reactivate(id);
+  }
+
+  @Version('1')
   @Patch(':id/deactivate')
   @HttpCode(HttpStatus.NO_CONTENT)
   deactivate(@Param('id') id: string) {

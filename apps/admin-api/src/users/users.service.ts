@@ -60,6 +60,12 @@ export class UsersService {
     return this.userRepo.save(user);
   }
 
+  async reactivate(id: string): Promise<void> {
+    const user = await this.findOne(id);
+    user.status = UserStatus.ACTIVE;
+    await this.userRepo.save(user);
+  }
+
   async deactivate(id: string): Promise<void> {
     const user = await this.findOne(id);
     if (user.role === UserRole.SUPER_ADMIN) {

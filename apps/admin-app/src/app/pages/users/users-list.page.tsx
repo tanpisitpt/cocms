@@ -61,6 +61,11 @@ export function UsersListPage() {
     }),
   });
 
+  const reactivateMutation = useMutation({
+    mutationFn: (id: string) => usersApi.reactivateUser(id),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ['users'] }),
+  });
+
   const deactivateMutation = useMutation({
     mutationFn: (id: string) => usersApi.deactivateUser(id),
     onSuccess: () => {
@@ -147,13 +152,22 @@ export function UsersListPage() {
                       <Button variant="outline" size="sm" asChild>
                         <Link to={`/users/${u.id}/edit`}>Edit</Link>
                       </Button>
-                      {u.status === 'active' && (
+                      {u.status === 'active' ? (
                         <Button
                           variant="destructive"
                           size="sm"
                           onClick={() => setDeactivateId(u.id)}
                         >
                           Deactivate
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => reactivateMutation.mutate(u.id)}
+                          disabled={reactivateMutation.isPending}
+                        >
+                          Reactivate
                         </Button>
                       )}
                     </>

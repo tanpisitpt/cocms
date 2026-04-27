@@ -43,6 +43,10 @@ export async function updateUser(id: string, payload: UpdateUserPayload): Promis
   return data;
 }
 
+export async function reactivateUser(id: string): Promise<void> {
+  await httpClient.patch(`/v1/users/${id}/reactivate`);
+}
+
 export async function deactivateUser(id: string): Promise<void> {
   await httpClient.patch(`/v1/users/${id}/deactivate`);
 }

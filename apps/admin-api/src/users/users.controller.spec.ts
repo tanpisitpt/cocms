@@ -30,6 +30,7 @@ const mockUsersService = {
   findOne: jest.fn(),
   create: jest.fn(),
   update: jest.fn(),
+  reactivate: jest.fn(),
   deactivate: jest.fn(),
 };
 
@@ -62,6 +63,7 @@ describe('UsersController', () => {
     mockUsersService.findOne.mockResolvedValue(mockUser);
     mockUsersService.create.mockResolvedValue(mockUser);
     mockUsersService.update.mockResolvedValue(mockUser);
+    mockUsersService.reactivate.mockResolvedValue(undefined);
     mockUsersService.deactivate.mockResolvedValue(undefined);
   });
 
@@ -125,6 +127,14 @@ describe('UsersController', () => {
         .expect(({ body }) => {
           expect(body).toHaveProperty('id', 'user-uuid-1');
         });
+    });
+  });
+
+  describe('PATCH /users/:id/reactivate', () => {
+    it('should return 204 after successful reactivation', async () => {
+      return request(app.getHttpServer())
+        .patch('/users/user-uuid-1/reactivate')
+        .expect(204);
     });
   });
 

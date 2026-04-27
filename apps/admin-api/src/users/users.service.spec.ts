@@ -135,6 +135,23 @@ describe('UsersService', () => {
     });
   });
 
+  describe('reactivate', () => {
+    it('should set user status to active', async () => {
+      const inactive = { ...mockUser, status: UserStatus.INACTIVE };
+      mockUserRepo.findOne.mockResolvedValue(inactive);
+      mockUserRepo.save.mockResolvedValue({ ...inactive, status: UserStatus.ACTIVE });
+      await service.reactivate('user-uuid-1');
+      expect(mockUserRepo.save).toHaveBeenCalledWith(
+        expect.objectContaining({ status: UserStatus.ACTIVE }),
+      );
+    });
+
+    it('should throw NotFoundException when user not found', async () => {
+      mockUserRepo.findOne.mockResolvedValue(null);
+      await expect(service.reactivate('non-existent')).rejects.toThrow(NotFoundException);
+    });
+  });
+
   describe('deactivate', () => {
     it('should deactivate a user and revoke their refresh tokens', async () => {
       mockUserRepo.findOne.mockResolvedValue({ ...mockUser });
