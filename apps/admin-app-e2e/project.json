@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "admin-app-e2e",
+  "projectType": "application",
+  "implicitDependencies": ["@org/admin-app"],
+  "targets": {
+    "e2e": {
+      "executor": "@nx/playwright:playwright",
+      "options": {
+        "config": "apps/admin-app-e2e/playwright.config.ts"
+      }
+    }
+  }
+}

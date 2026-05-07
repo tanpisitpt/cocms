@@ -44,6 +44,14 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: './test-output/vitest/coverage',
       provider: 'v8' as const,
+      include: ['src/app/pages/**/*.tsx'],
+      exclude: ['src/app/pages/pages/index.tsx', 'src/app/pages/users/index.tsx'],
+      thresholds: {
+        lines: 80,
+        statements: 80,
+        functions: 80,
+        branches: 60,
+      },
     },
   },
 }));

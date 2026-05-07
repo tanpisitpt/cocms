@@ -8,6 +8,9 @@
     },
     {
       "path": "./apps/admin-app"
+    },
+    {
+      "path": "./apps/admin-app-e2e"
     }
   ]
 }

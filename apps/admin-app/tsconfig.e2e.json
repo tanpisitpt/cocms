@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "outDir": "out-tsc/playwright",
+    "sourceMap": false
+  },
+  "include": [
+    "apps/admin-app-e2e/**/*.ts",
+    "apps/admin-app-e2e/**/*.js",
+    "playwright.config.ts"
+  ],
+  "exclude": ["out-tsc", "test-output"]
+}

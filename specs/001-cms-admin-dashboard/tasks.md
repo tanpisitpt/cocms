@@ -249,11 +249,11 @@ FAIL before any implementation task in the same story begins.
 
 **Purpose**: E2E tests for critical flows, coverage gate, TypeScript health, UX polish.
 
-- [ ] T114 [P] Write Playwright E2E test for critical flow: login → create post → publish → verify in list — `apps/admin-app-e2e/src/posts.spec.ts`
-- [ ] T115 [P] Write Playwright E2E test for media flow: upload image → assign as featured image on post → delete with warning — `apps/admin-app-e2e/src/media.spec.ts`
-- [ ] T116 [P] Write Playwright E2E test for RBAC: Author role cannot access /users route — `apps/admin-app-e2e/src/rbac.spec.ts`
-- [ ] T117 [P] Run `bunx nx affected --target=test` and confirm ≥80% coverage on admin-api and admin-app
-- [ ] T118 [P] Run `bunx nx affected --target=typecheck` and resolve all TypeScript strict-mode errors across both projects
+- [x] T114 [P] Write Playwright E2E test for critical flow: login → create post → publish → verify in list — `apps/admin-app-e2e/src/posts.spec.ts`
+- [x] T115 [P] Write Playwright E2E test for media flow: upload image → assign as featured image on post → delete with warning — `apps/admin-app-e2e/src/media.spec.ts`
+- [x] T116 [P] Write Playwright E2E test for RBAC: Author role cannot access /users route — `apps/admin-app-e2e/src/rbac.spec.ts`
+- [x] T117 [P] Run `bunx nx affected --target=test` and confirm ≥80% coverage on admin-api and admin-app
+- [x] T118 [P] Run `bunx nx affected --target=typecheck` and resolve all TypeScript strict-mode errors across both projects
 - [ ] T119 Validate full quickstart.md checklist end-to-end (docker up → migrate → seed → login → CRUD smoke test)
 
 ---
