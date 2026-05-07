@@ -2,5 +2,15 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": []
+  "references": [
+    {
+      "path": "./apps/admin-api"
+    },
+    {
+      "path": "./apps/admin-app"
+    },
+    {
+      "path": "./apps/admin-app-e2e"
+    }
+  ]
 }

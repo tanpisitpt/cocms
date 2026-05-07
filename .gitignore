@@ -24,6 +24,14 @@ node_modules
 !.vscode/launch.json
 !.vscode/extensions.json
 
+# environment files — never commit
+.env
+.env.*
+!.env.example
+
+# uploads directory (local filesystem media storage)
+uploads/
+
 # misc
 /.sass-cache
 /connect.lock
@@ -47,3 +55,7 @@ Thumbs.db
 .claude/settings.local.json
 .nx/polygraph
 .nx/self-healing
+test-output
+
+vite.config.*.timestamp*
+vitest.config.*.timestamp*
