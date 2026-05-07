@@ -3,7 +3,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import slugify from 'slugify';
 import * as postsApi from '../../api/posts.api';
+import * as mediaApi from '../../api/media.api';
 import { RichTextEditor } from '../../components/rich-text-editor/rich-text-editor';
+import { MediaPicker } from '../../components/media-picker/media-picker';
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 import { Label } from '../../../components/ui/label';
@@ -33,6 +35,9 @@ export function PostEditorPage() {
   const [status, setStatus] = useState<postsApi.PostStatus>('draft');
   const [scheduledAt, setScheduledAt] = useState('');
   const [slugTouched, setSlugTouched] = useState(false);
+  const [featuredImageId, setFeaturedImageId] = useState<string | null>(null);
+  const [featuredImageUrl, setFeaturedImageUrl] = useState<string | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const { data: post } = useQuery({
     queryKey: ['post', id],
@@ -48,6 +53,12 @@ export function PostEditorPage() {
       setStatus(post.status);
       setScheduledAt(post.scheduledAt ?? '');
       setSlugTouched(true);
+      setFeaturedImageId(post.featuredImageId ?? null);
+      if (post.featuredImageId) {
+        mediaApi.getMedia(post.featuredImageId).then((m) => {
+          setFeaturedImageUrl(mediaApi.getFileUrl(m.storagePath));
+        });
+      }
     }
   }, [post]);
 
@@ -77,12 +88,23 @@ export function PostEditorPage() {
       content,
       status,
       ...(scheduledAt ? { scheduled_at: scheduledAt } : {}),
+      ...(featuredImageId ? { featured_image_id: featuredImageId } : { featured_image_id: undefined }),
     };
     if (isEdit) {
       updateMutation.mutate(payload);
     } else {
       createMutation.mutate(payload);
     }
+  }
+
+  function handleMediaSelect(file: mediaApi.MediaFile) {
+    setFeaturedImageId(file.id);
+    setFeaturedImageUrl(mediaApi.getFileUrl(file.storagePath));
+  }
+
+  function handleMediaRemove() {
+    setFeaturedImageId(null);
+    setFeaturedImageUrl(null);
   }
 
   return (
@@ -145,6 +167,31 @@ export function PostEditorPage() {
         </div>
       )}
 
+      <div className="space-y-2">
+        <Label>Featured Image</Label>
+        {featuredImageUrl ? (
+          <div className="relative w-48 h-32 rounded border overflow-hidden">
+            <img src={featuredImageUrl} alt="Featured" className="w-full h-full object-cover" />
+            <button
+              type="button"
+              onClick={handleMediaRemove}
+              className="absolute top-1 right-1 bg-black/60 text-white text-xs rounded px-1"
+            >
+              Remove
+            </button>
+          </div>
+        ) : (
+          <Button type="button" variant="outline" onClick={() => setPickerOpen(true)}>
+            Choose Image
+          </Button>
+        )}
+        {featuredImageUrl && (
+          <Button type="button" variant="outline" size="sm" onClick={() => setPickerOpen(true)}>
+            Change Image
+          </Button>
+        )}
+      </div>
+
       <div className="flex gap-2">
         <Button type="submit" disabled={isPending}>
           Save
@@ -153,6 +200,12 @@ export function PostEditorPage() {
           Cancel
         </Button>
       </div>
+
+      <MediaPicker
+        open={pickerOpen}
+        onClose={() => setPickerOpen(false)}
+        onSelect={handleMediaSelect}
+      />
     </form>
   );
 }

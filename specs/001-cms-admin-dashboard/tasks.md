@@ -221,25 +221,25 @@ FAIL before any implementation task in the same story begins.
 
 ### Tests for User Story 5 (RED) ⚠️ Write these FIRST
 
-- [ ] T098 [P] [US5] Write failing unit tests for MediaService (upload validation, list, delete with warning logic, owner check) — `apps/admin-api/src/media/media.service.spec.ts`
-- [ ] T099 [P] [US5] Write failing integration tests for GET/POST /v1/media/upload, DELETE /v1/media/:id, GET /v1/media/:id/file — `apps/admin-api/src/media/media.controller.spec.ts`
-- [ ] T100 [P] [US5] Write failing tests for MediaLibraryPage (renders grid, upload button, delete with warning modal) — `apps/admin-app/src/app/pages/media/media-library.page.spec.tsx`
+- [x] T098 [P] [US5] Write failing unit tests for MediaService (upload validation, list, delete with warning logic, owner check) — `apps/admin-api/src/media/media.service.spec.ts`
+- [x] T099 [P] [US5] Write failing integration tests for GET/POST /v1/media/upload, DELETE /v1/media/:id, GET /v1/media/:id/file — `apps/admin-api/src/media/media.controller.spec.ts`
+- [x] T100 [P] [US5] Write failing tests for MediaLibraryPage (renders grid, upload button, delete with warning modal) — `apps/admin-app/src/app/pages/media/media-library.page.spec.tsx`
 
 ### Implementation for User Story 5 (GREEN)
 
-- [ ] T101 [P] [US5] Create MediaFile entity — `apps/admin-api/src/media/entities/media-file.entity.ts`
-- [ ] T102 [US5] Create TypeORM migration for media_files table and ALTER posts + pages to add featured_image_id FK (ON DELETE SET NULL) — `apps/admin-api/src/migrations/<timestamp>-Media.ts`
-- [ ] T103 [US5] Run migration — `bunx nx run admin-api:migration:run`
-- [ ] T104 [US5] Create multer file upload interceptor with MIME type whitelist and per-type size limits (50 MB images, 10 MB PDFs) — `apps/admin-api/src/media/interceptors/file-upload.interceptor.ts`
-- [ ] T105 [US5] Configure @nestjs/serve-static to serve `uploads/` directory as static files — `apps/admin-api/src/app.module.ts`
-- [ ] T106 [US5] Generate MediaModule scaffold — `bunx nx g @nx/nest:module media --project=admin-api --directory=src/media`
-- [ ] T107 [US5] Implement MediaService (upload to `uploads/`, list with pagination + filters, delete with FK warning detection, serve file stream) — `apps/admin-api/src/media/media.service.ts`
-- [ ] T108 [US5] Implement MediaController (GET /v1/media, POST /v1/media/upload, GET /v1/media/:id, DELETE /v1/media/:id with warning body, GET /v1/media/:id/file) — `apps/admin-api/src/media/media.controller.ts`
-- [ ] T109 [P] [US5] Create media API client (list, upload, delete, getFile URL helper) — `apps/admin-app/src/app/api/media.api.ts`
-- [ ] T110 [US5] Implement MediaLibraryPage (responsive grid, upload button with progress, file type filter, date filter, delete with warning confirmation modal) — `apps/admin-app/src/app/pages/media/media-library.page.tsx`
-- [ ] T111 [US5] Implement MediaPicker modal component (browse library, search, select image, confirm) — `apps/admin-app/src/app/components/media-picker/media-picker.tsx`
-- [ ] T112 [US5] Wire MediaPicker into PostEditorPage — featured image preview + change/remove actions — `apps/admin-app/src/app/pages/posts/post-editor.page.tsx`
-- [ ] T113 [US5] Wire MediaPicker into PageEditorPage — featured image preview + change/remove actions — `apps/admin-app/src/app/pages/pages-admin/page-editor.page.tsx`
+- [x] T101 [P] [US5] Create MediaFile entity — `apps/admin-api/src/media/entities/media-file.entity.ts`
+- [x] T102 [US5] Create TypeORM migration for media_files table and ALTER posts + pages to add featured_image_id FK (ON DELETE SET NULL) — `apps/admin-api/src/migrations/1778148428245-Media.ts`
+- [x] T103 [US5] Run migration — `bunx nx run admin-api:migration-run`
+- [x] T104 [US5] Create multer file upload interceptor with MIME type whitelist and per-type size limits (50 MB images, 10 MB PDFs) — `apps/admin-api/src/media/interceptors/file-upload.interceptor.ts`
+- [x] T105 [US5] Configure @nestjs/serve-static to serve `uploads/` directory as static files — `apps/admin-api/src/app.module.ts`
+- [x] T106 [US5] Generate MediaModule scaffold — `bunx nx g @nx/nest:module media --project=admin-api --directory=src/media`
+- [x] T107 [US5] Implement MediaService (upload to `uploads/`, list with pagination + filters, delete with FK warning detection, serve file stream) — `apps/admin-api/src/media/media.service.ts`
+- [x] T108 [US5] Implement MediaController (GET /v1/media, POST /v1/media/upload, GET /v1/media/:id, DELETE /v1/media/:id with warning body, GET /v1/media/:id/file) — `apps/admin-api/src/media/media.controller.ts`
+- [x] T109 [P] [US5] Create media API client (list, upload, delete, getFile URL helper) — `apps/admin-app/src/app/api/media.api.ts`
+- [x] T110 [US5] Implement MediaLibraryPage (responsive grid, upload button with progress, file type filter, date filter, delete with warning confirmation modal) — `apps/admin-app/src/app/pages/media/media-library.page.tsx`
+- [x] T111 [US5] Implement MediaPicker modal component (browse library, search, select image, confirm) — `apps/admin-app/src/app/components/media-picker/media-picker.tsx`
+- [x] T112 [US5] Wire MediaPicker into PostEditorPage — featured image preview + change/remove actions — `apps/admin-app/src/app/pages/posts/post-editor.page.tsx`
+- [x] T113 [US5] Wire MediaPicker into PageEditorPage — featured image preview + change/remove actions — `apps/admin-app/src/app/pages/pages-admin/page-editor.page.tsx`
 
 **Checkpoint**: All five user stories independently functional and testable.
 

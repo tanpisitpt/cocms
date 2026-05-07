@@ -3,6 +3,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CacheModule } from '@nestjs/cache-manager';
 import { LoggerModule } from 'nestjs-pino';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 import KeyvRedis from '@keyv/redis';
 import { envValidationSchema } from '../config/env.validation';
 import { AppController } from './app.controller';
@@ -14,6 +16,7 @@ import { PagesModule } from '../pages/pages.module';
 import { CategoriesModule } from '../categories/categories.module';
 import { TagsModule } from '../tags/tags.module';
 import { UsersModule } from '../users/users.module';
+import { MediaModule } from '../media/media.module';
 
 @Module({
   imports: [
@@ -45,12 +48,17 @@ import { UsersModule } from '../users/users.module';
       }),
     }),
     ScheduleModule.forRoot(),
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', '..', '..', '..', 'uploads'),
+      serveRoot: '/uploads',
+    }),
     AuthModule,
     PostsModule,
     PagesModule,
     CategoriesModule,
     TagsModule,
     UsersModule,
+    MediaModule,
     LoggerModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
